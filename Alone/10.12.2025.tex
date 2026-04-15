@@ -1,0 +1,68 @@
+% !TEX root = ../main.tex
+\section{Alone -- 10/12/2025}
+We continue trying to prove the conjecture.
+Again, $v$ is of degree $3$, connected to $1,2,3$.
+We restrict attention to all the additions of the form $(v,x)$.
+\begin{claim}
+    Let $1\dots n$ be all vertices such that $(v,i)$ is added (or present from the start), where the first addition used a $K_5$ step.
+    Then, $(1\dots n)$ form a clique.
+\end{claim}
+\begin{proof}
+    Let $(v,4)$ be the first added edge.
+    By assumption, this addition used a $K_5$ step.
+    Thus, $(1,2,3,4)$ must form a clique.\\
+    We proceed by induction.
+    Let $k>4$ be added in this step.
+    \begin{itemize}
+        \item If $(v,k)$ was added using a $K_5$ step, then for some $a<b<c<k$, $(a,b,c,k)$ form a clique, and by the induction hypothesis, $(1\dots k-1)$ form a clique.
+        Therefore, prior to considering $v$, all edges $(<k , k)$ would percolate.
+        \item If $(v,k)$ was added using a $\kk$ step, there are $a<b<c<k$ that share an edge with $v$, and some $d$ which possible does not share such an edge, such that $(v,a,b,c,k,d)$ form a $\kk^-$.
+        Recall $(a,b,c)$ form a clique, and so, restricting attention to $(a,b,c,k,d)$, we notice this is precisely a $K_5^-$, the missing edge being $(k,b)$ for example.
+        Therefore, $(k,b)$ would $K_5$-percolate, and $k$ is already connected to $a,c$.
+        Hence, $k$ will percolate all edges of the form $(<k, k)$.
+     \end{itemize}
+    This completes the proof.
+\end{proof}
+
+We list some more observations.
+\begin{observation}
+    Let $v$ be of degree $3$, connected to $1,2,3$.
+    If $(1,2,3)$ form a clique, any addition $(i, j)$ for $1 \le i,j \le 4$ does not require $v$ to percolate.
+\end{observation}
+\begin{proof}
+    If $i,j \le 3$ this is trivial.
+    Now consider the addition of $(i,4)$ for $i \in \{1,2,3\}$.
+    In order to add $(i,4)$ using $v$, the edge $(v,4)$ must be added first.\\
+    Suppose this addition used a $K_5$ step.
+    Then, $(1,2,3,4)$ form a clique, and $(i,4)$ is already present without using $v$.\\
+
+    If $(v,4)$ was added using a $\kk$ step, that means there is some $d$, such that $(v,1,2,3,4,d)$ form a $\kk^-$.
+    Restricting attention to $(1,2,3,4,d)$, we see this is a $K_5^-$, missing edge $(4,i)$.
+    That is, even without $v$, $(i,4)$ would $K_5$-percolate.
+\end{proof}
+
+This immediately gives the following theorem.
+\begin{theorem}
+    Let $v$ be of degree $3$, part of a $K_4$.
+    Then, $v$ is redundant to the double percolation process.
+\end{theorem}
+
+It is left to analyze the case where $v$ is not part of a $K_4$.
+Trivially, if there is at most one edge in $1,2,3$, the graph cannot percolate.
+
+The last case left is when there are exactly two edges among $1,2,3$, WLOG $(1,2)$ and $(2,3)$ are present, but not $(1,3)$.\\
+
+In the two-edge case, the first addition of the form $(v,x)$ must use a $\kk$ step, since $(1,2,3,x)$ cannot form a clique.
+
+Consider the two-edge case, where we try to eventually complete $(1,3)$.
+Then, the first step must be an addition of the form $(v,4)$, using a $\kk$ step.
+A simple case analysis shows that no $K_5$ step is optional afterward, and so the next step must be an addition of $(v,5)$ using a $\kk$ step.\\
+
+We now have the following situation.
+$v$ is connected to $1,2,3,4,5$, and there are two $\kk$'s in the graph.
+It is of interest to us to understand what edges can be added next.
+
+One can take the $\kk$ which is the same, up to renaming $4$ and $5$.
+If the edge $(4,5)$ is present as well, and each $\kk$ uses an auxiliary vertex $a$, then $(1,3,4,5,a)$ form a $K_5^-$, missing edge $(1,3)$.
+Thus, $(1,3)$ would $K_5$-percolate.
+Notice that this did not require $v$ at all, and so this case is somewhat non-interesting.\\

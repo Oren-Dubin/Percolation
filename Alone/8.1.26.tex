@@ -1,0 +1,18 @@
+% !TEX root = ../main.tex
+\section{Alone -- 8/1/2026}
+I wrote the code solving the problem described in the last meeting.
+It runs for $8$ vertices, and for all graphs checks weather there is some edge $(i,j)$ that can be added using $v-x$ as witness, but cannot be added without $v$.
+It turns out there are no such graphs for $8$ vertices.\\
+
+We assume for now the conjecture is true -- that is, for $x$ dominating $v$, and $G-v$ fully percolated, there are no non-edges that can be added using $v, x$ as witnesses.
+We follow this conjecture with the following arguments.\\
+As long as the edge $(v,x)$ was not added:
+\begin{itemize}
+    \item Any addition using $v$ only can be replaced by $x$, and so $x$ remains dominating.
+    \item An addition $(v,i)$ using $x$ as a witness implies $(x,i)$ is an edge, so $x$ remains dominating.
+    \item An addition using $v,x$, where both are only witnesses, must be a $\kk$ addition, as $v-x$ is a non-edge.
+    This was conjectured to be impossible.
+\end{itemize}
+
+Therefore, once $x$ is dominating, it remains dominating until the edge $(v,x)$ is added.
+Once the edge $(v,x)$ is added, immediately the edge $(1,3)$ is added.

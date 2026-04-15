@@ -1,0 +1,68 @@
+% !TEX root = ../main.tex
+\section{Alone -- 3/3/2026}
+It turns out it is not that trivial that we can assume the first rigidity rank decreasing step is of the form $\kk \| H$ for some fully percolated  $H$.\\
+We try to march through it, and prove the theorem.
+
+We establish some notation.
+For a graph $G = K \| H$, define $\partial K$ to be a subgraph of $G$ with vertices:
+\begin{equation}
+    V(\partial K) = \{ v \in V(K) : \deg(v, H) \geq 1 \}
+\end{equation}
+And similarly for $\partial H$.\\
+
+Further, define $\partial G \subseteq$ with vertices $V(\partial G) = \partial K \cup \partial H$.\\
+
+Finally, we define the {\em interior} of a graph $H$ to be $H^\circ = H\setminus \partial H$.\\
+
+
+We prove the useful lemma.
+\begin{lemma}\label{lem:boundary_size}
+    If $G = K \| H$, for $K,H$ which are cliques of size $\ge 3$, and $G$ is percolating, then $|V(\partial G)| \ge 6$.
+\end{lemma}
+\begin{proof}
+    Assume $|V(\partial G)| = 5$.
+    Then, WLOG $|\partial K| \ge 3$ and $|\partial H| \le 2$.\\
+    After percolating, we will get two cliques, with an intersection at $\partial H$.\\
+    Since $|H| \ge 3$,
+    we know this construction is not percolating {\color{blue} as Yuval keeps mentioning}, and so the graph cannot percolate, a contradiction.
+\end{proof}
+
+
+The following theorem seems interesting.
+\begin{theorem} \label{theorem: boundary}
+    If $G = K \| H$, for $K,H$ cliques of size $\ge 3$, and $G$ is percolating, then $\partial G$ is percolating.
+\end{theorem}
+\begin{proof}
+First, \cref{lem:boundary_size} implies that $|\partial G| \ge 6$, and so $\partial G$ can be percolating.\\
+
+By contraposition, let $\partial G$ be non-percolating, and we shall prove $G$ is not percolating.
+By contradiction, assume $G$ is percolating, and let us WLOG take $\partial G$ to be fully percolated.
+We now easily argue the first edge cannot be added between $(u,v), u\in K^\circ, v\in H^\circ$.
+This can be simply seen by the fact that $u,v$ share no neighbors, and so there cannot be any witness to the edge.\\
+
+Since $\partial G$ is not percolating, and $G$ is, we have that $\partial G \subsetneq G$, and so there is an interior vertex in $K$ or $H$, WLOG in $K$.
+Therefore, WLOG, the next added edge is between $u\in K^\circ$ and $v \in \partial H$.
+Next, we separate into cases.
+\begin{enumerate}
+    \item If $|\partial K| \le 2$, then, as $u$ must have degree at least $3$ inside the witness, the witness consists of another vertex $w \in K^\circ$.
+    Consider now the vertex $v$, which can be connected to at most $2$ vertices in $K$, and so it has at least one neighbor in the witness, which is in $H$, mark that vertex $r$.
+    Now, $w$ has $4$ neighbors in the vertex -- $u$, two neighbors of $\partial K$, and one of $v,r$.\\
+    Recall $w \in K^\circ$ and $v,r \in H$, and so, by the fact that $w$ is connected to one of them constitutes a contradiction.
+    Hence, in this case the graph cannot percolate.
+
+    \item If $|\partial K| \ge 5$, notice the witness can contain at most $4$ vertices from $\partial K$, as it must include $u,v$ as well.\\
+    This means, there is a vertex $w \in \partial K$, not participating in the witness.
+    We claim the edge $(w,u)$ could have been added when percolating $\partial G$, and this will refute the fact that $\partial G$ is fully percolated.\\
+    To see this, notice $\Ga(u) \subseteq \Ga(w)$, and $w$ does not participate in the witness, and so $w$ is connected to all the neighbors of $u$ in the witness, and so $(w,v)$ could have been added using the same witness, a contradiction.
+
+    \item The case $|\partial K| = 3,4$.
+    First, if $|\partial H| \le 2$, then we have the case where two graphs share only two vertices, and so this structure cannot percolate.\\
+    To be continued.
+
+
+
+\end{enumerate}
+
+
+
+\end{proof}

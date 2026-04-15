@@ -1,0 +1,85 @@
+% !TEX root = ../main.tex
+\section{Alone -- 12/3/2026}
+We note a flaw in the case $|\partial K| \ge 5$.
+When claiming there is an unused vertex $w \in \partial K$ that can be connected to $v$, and thus reach a contradiction, we must be careful that $(w,v)$ is not already an edge.\\
+
+The proof is as follows.
+If $(w,v)$ is not an edge, great, a contradiction is reached.\\
+Otherwise, since $v$ has degree at least $3$ into the clique $\partial K$, and $\partial G$ is fully percolated, that means $v$ is connected to all of $\partial K$.\\
+Now, continue the process of percolation, until the first added edge not incident to $v$.\\
+$\partial K, \partial H$ are now denoting the initial states, without the percolation of $G$.\\
+Notice, if some vertex of $\partial H$ has degree at least $2$ into $\partial K$, in the percolation of $\partial G$ it would be connected to a clique with degree $3$, and so it would join the clique and be connected to every vertex in $\partial K$.\\
+From this point, any vertex in $\partial H$ connected with degree at least $1$ to $\partial K$ would be connected to all of $\partial K$, as it is connected to two vertices from $H$ which are part of the clique on $\partial K$.\\
+By definition of $\partial H$, each vertex in $\partial H$ has degree at least $1$ into $\partial K$, and so they are all connected to all of $\partial K$, contradicting the fact that $\partial G$ is not a clique.\\
+
+This means, from now on, every vertex in $\partial H$ except for $v$ must have degree exactly $1$ into $\partial K$.
+
+The next added edge is $(x,y)$.
+We claim that in the case $\left|\Ga_{\partial K}(\partial H \setminus \{v\})\right| = 1$,
+        that is, all vertices in $\partial H$ (except for $v$) are connected to the same vertex in $\partial K$, which must be $x$, $G$ will not percolate.\\
+
+        It is clear that in this case, all edges incident to $x$ will percolate, and we claim that's it.\\
+        We are in the state where $v,x$ are connected to everyone, and now an next edge $(\al,\be)$ must be connected next.
+        Let $\al \in K, \be \in H$, the shared neighbors will be $v,x$.\\
+        Aside from that, there is a neighbor of $\al$, and a neighbor of $\be$, which are connected.\\
+        This is impossible, as $\al$'s neighbor must lie in $K$, $\be$'s neighbor must lie in $H$, and the only edges between $K$ and $H$ are incident to $v$ or $x$.\\
+
+Thus, the edges of $\partial H \setminus \{v\}$ are not concentrated on a single vertex in $\partial K$.
+We continue with a cases analysis on the position of $x,y$.
+\begin{itemize}
+    \item If $x \in K^\circ, y \in H^\circ$, impossible, as they share at most one neighbor, $v$.
+    \item If $x \in K^\circ, y \in \partial H$, in the witness $x$ must have at least $2$ neighbors in $\partial K$.\\
+    As well, $y$ must have at least one neighbor in the witness from $\partial H$, which is not $v$.\\
+    $y$'s neighbor must be connected to at least two from $x$ and both its neighbors from $\partial K$, contradicting the fact that it has degree $1$ into $\partial K$.
+    \item The case $x\in \partial K, y \in H^\circ$.
+        Since $\left|\Ga_{\partial K}(\partial H \setminus \{v\})\right| > 1$, we claim $x$ has degree at least $3$ into $\partial H$.\\
+        In the witness, $x,y$ must share two common neighbors, say $v, a \in \partial H$.
+        $a$ must have degree $1$ into $\partial K$, but it is connected to $x$'s third neighbor in the witness, say $b$, proving $x$ is connected to at least $3$ vertices in $\partial H$.\\
+
+        Now, mark $z \in \partial K$ such that there is $c \ne v, c\in \partial H$, where $(z,c)$ is an edge.
+        Notice all said edges were present in $\partial G$ before the percolation of $G$.\\
+        Consider the $\kk^-$ on the pairs $\{a,v\}, \{b,z\}, \{x,c\}$, the missing edge being $(a,z)$.\\
+        In $\partial G$, this witness would show the edge $(z,a)$ is percolated, contradicting the fact that $a$ has degree $1$ into $\partial K$.
+
+    \item If $x \in \partial K, y \in \partial H$, they have two shared neighbors, say $a,b$.\\
+    WLOG $a \ne v$, and we separate into two cases:
+        \begin{itemize}
+            \item If $a \in \partial H$, then the third neighbor of $x$ must be in $\partial H$, as $a$ is connected to $x$ already and has degree $1$ into $\partial K$.\\
+            Thus $x$ has degree $3$ into $\partial H$, and $x$ will be connected to all vertices of $H$.\\
+            Notice, this didn't use any new edge incident to $v$, and so in $\partial G$, prior to the process, $x$ is connected to all vertices of $\partial H$.\\
+            Now, as $\left|\Ga_{\partial K}(\partial H \setminus \{v\})\right| > 1$, this means there is a vertex in $\partial K$, connected to a vertex in $\partial H$ which is not $v$, and thus has degree $3$ into the clique $\partial H \cup \{x\}$, thus the vertex will join the vertex.\\
+            Continuing this, as each vertex in $\partial K$ has degree at least $1$ into $\partial H$, all vertices in $\partial K$ will be connected to all vertices in $\partial H$, contradicting the fact that $\partial G$ is not a clique.
+
+            \item If $a \in \partial K$, consider the third neighbor of $y$, say $c$, which must be in $\partial H$, as $y$ used its one neighbor in $\partial K$ to be connected to $a$.
+            Now, $c$ is connected to $a$ as well, and so the last vertex, which is also connected to $c$, must be in $\partial H$.
+            Call that vertex $h$.\\
+            Now, $h$ is connected to $x,a$, contradicting the fact that it has degree $1$ into $\partial K$.
+        \end{itemize}
+\end{itemize}
+
+This completes the proof that $|\partial K| \ge 5$ is impossible.\\
+Recall, we want to prove that if $\partial G$ does not percolate, neither does $G$.
+We want to ensure $H^\circ \ne \emptyset$, so we can apply arguments symmetrically to $H$ as well.\\
+Take a vertex $h$ and connect it to every vertex in $H$.\\
+It is clear that if $G$ percolates, then $G_+$ percolates.\\
+Thus, if we show that $G_+$ does not percolate, this will mean $G$ does not percolate, and we are done.\\
+
+Therefore, we've shown that $|\partial H| \le 4$ as well.
+
+I am pretty sure the proof above extends to all of the cases, using the following lemma.
+\begin{lemma}
+    If $G$ is percolating, there is a vertex in $\partial G$, connected to all of $\partial G$.
+\end{lemma}
+\begin{proof}
+    In order to prove the lemma, we first show there is a vertex of degree at least $3$ to the other side.
+    WLOG let the first edge added be between $u\in K^\circ$ and $v \in \partial H$.\\
+    If $v$ is incident to at least $3$ vertices in $\partial K$ we are done.\\
+    In order for $u,v$ to be connected, they must share at least $2$ neighbors, which must be in $\partial K$.\\
+    $u$'s third neighbor in the witness must be in $K$.\\
+    As $v$ does not have degree $3$ into $\partial K$, $v$'s third neighbor in the witness must be in $H$, call it $h$.\\
+    Now, observe that $h$ is connected to the three neighbors of $u$ in the witness, all of them in $\partial K$, and so $h$ has degree at least $3$ into $\partial K$, as required.\\
+
+    Now, if $|\partial K| \ge 5$, and there is some vertex of degree $3$ into it, it will join all vertices in $\partial K$, thus completing the proof.\\
+    For the case $|\partial K| = 3$, this holds trivially, as degree $3$ into $\partial K$ means being connected to every vertex from $\partial K$.
+
+\end{proof}

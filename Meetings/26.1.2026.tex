@@ -1,0 +1,12 @@
+% !TEX root = ../main.tex
+\section{Meeting -- 26/1/2026}
+In the meeting we observed that the graph in \cref{fig:kk-percolating-not-kk+} is simply a 1-extension of a $\kk$.
+For a $\kk$ percolation step, we call it {\em induced} if there are no edges between the pairs except those required for the step.
+Otherwise, we call it {\em noninduced}.
+Now, as $\kk^\pm$ is rigid, each noninduced step does not remove any degree of freedom.
+Thus, the number of degrees of freedom removed by a sequence of $\kk$ percolation steps is at most $3n-6$ minus the number of induced steps.\\
+
+We know that a 1-extension preserves rigidity, and so we hope that any induced step is a $1$-extension of a $\kk$.\\
+We will simulate this -- starting from the final graph $K_n$, and removing the correct edge each time, checking if the removed edge is part of an induced or noninduced step.
+
+If the latter does not work, we will try to find a linear combination of a close set of edges to the removed edge, and see what happens.

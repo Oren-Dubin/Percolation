@@ -1,0 +1,54 @@
+% !TEX root = ../main.tex
+\section*{7/12/2025 -- Alone}
+Here is my version for the proof in \cite{Bollobas1981WeakSat}.
+It does not bring anything new to the table, however it simplifies things for me.\\
+
+It was shown that $wsat(n,K_5) \le 3n-6$, and the lower bound is left. For a graph $G$ with $|E| \le 3n-6$, it is immediate to notice there is a vertex $a$ of degree $\le 5$.\\
+\textbf{{\underline{Claim:}}} If $G$ is $K_5$ percolating, then $G-a$ with $\deg(a)-3$ edges added, is $K_5$ percolating as well.\\
+Why is this sufficient?
+By induction, if for $n-1$ the bound holds, then for a graph on $n$ vertices, say it percolates and has $|E| \le 3n-7$ edges.
+After removing $a$ and adding $\deg(a)-3$ edges, we get a graph on $n-1$ vertices with at most $3n-10<3(n-1)-6$ edges, and so the graph does not percolate, and so neither does $G$.\\
+
+In the following, $a$ is the vertex of minimum degree, and the graph percolates.
+
+In each step, one should consider the graph $G-a$ which was percolated as much as it could be, and then $a$ was returned with its edges.\\
+
+We denote by the {\em base} of $a$, the set of neighbors of $a$, before any further percolation step is taken.
+We claim the only missing edges $a$ helps adding, are only between vertices in its base.
+Indeed, if an edge $uv$ is added where at least one of $u,v$ is not in the base of $a$, there are two missing edges in the $K_5$ that should be completed: $uv$ and, say, $av$.
+One could argue that $av$ could've been added in the percolation process -- therefore there is a $K_3$ in the basis of $a$, with $v$ connected to all of its vertices.
+But then, the edge $uv$ is already present.\\
+
+This allows us to restrict attention to the base of $a$.
+The graph will percolate iff the base of $a$ percolates to a complete graph, after adding $\deg(a)-3$ edges.
+
+We separate into cases.
+\begin{itemize}
+    \item If $deg(a) = 3$, then in order for the graph to percolate, the base of $a$ should be a triangle, and so no edges need to be added.
+    That is, $G-a$ will percolate as is.
+    \item If $deg(a) = 4$, we claim there is at most one missing edge in the base of $a$.
+    Suppose there are two missing edges.
+    As claimed previously, $a$ can help percolate edges only in its base, however with two missing edges, no edge can be added.
+    Therefore, the base of $a$ will remain with two missing edges, and so the graph will not percolate.\\
+    This is a contradiction, and so at most one edge $e$ is missing in the base of $a$.
+    Therefore, after removing $a$ and adding one edge $e$, the graph $G-a$ will percolate.
+    \item If $deg(a) = 5$, we separate into sub-cases.
+    \begin{itemize}
+        \item If there is a vertex in the base not participating in any $K_3$ inside the base, then no edge can be added in the percolation process using this vertex.
+        Therefore these edges will not be completed, and so the graph is not percolating -- a contradiction.
+        Therefore, each vertex in the base participates in at least one $K_3$ inside the base.
+        \item If two cliques of the base of size $3$ or more share at least two vertices, say $x,y$ participate in different cliques.
+        The step it to remove $ax$ and add the edge $xy$.
+        After this step, $a$ is connected to $4$ vertices, and we have the previous case.
+        In order to see the graph remains percolating, notice simply that the edge $ax$ would be immediately added back in the percolation process.
+        Hence, for this case an edge was removed, another edge will be removed in the previous item, and overall two edges were removed, as needed.
+
+        \item For the final case, the base is made out of cliques, sharing one vertex.
+        Say the cliques are $(1,2,3)$ and $(3,4,5)$.
+        In order for this to percolate even with $a$ present, it must be that $(2,3,4)$ form a clique as well.
+        Therefore, removing $a$ is possible with adding the edge $(2,5)$ and $(1,4)$, and the graph will percolate as needed.
+    \end{itemize}
+\end{itemize}
+
+This completes the proof.
+It would be quite interesting to see whether this proof can be extended to $\kk$ percolation as well.

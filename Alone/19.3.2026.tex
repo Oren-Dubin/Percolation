@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+\section{Alone -- 19/3/2026}
+We use a nice observation to continue proving \cref{theorem: boundary}.
+If $v \in \partial H, x\in \partial K$ both have degree at least $3$ to the other side, $\partial G$ is a clique.\\
+Notice, if $|\partial H| = 3$, all edges are concentrated on $x$, and we've seen that in this case, $G$ cannot percolate.\\
+Therefore, $|\partial H| \ge 4$, and there is $u \in \partial H$, connected to $y \in \partial K$.\\
+If $|\partial K| = 3$, $v$ is connected to all of $\partial K$.
+Let $x$ be connected to $a,b,v$ from $\partial H$, and let $c \in \partial H$ be connected with $y \in \partial K$.
+
+Then, the $\kk^\pm$ on the pairs $\{y,b\}, \{v,a\}, \{x,c\}$, the missing edge $(y,a)$, the extra $(v,a)$, proves the graph percolates.
+Notice, this argument applies in the case $|\partial K| \ge 5$ as well, as $v$ would join the clique on $\partial K$.
+
+Notice, if $|\partial H| \ge 5$, $x$ will join all vertices in $\partial H$, and so they must be concentrated, a contradiction.\\
+
+We are left with the case $|\partial K| = |\partial H| = 4$.
+First case, $(v,x)$ are not connected.
+Then, the vertices in $\partial H$ are concentrated on $x$, and $G$ does not percolate.
+If $(v,x)$ are connected, there are two cases.
+Since the edges are not concentrated, there is $y \in \partial K$ with an edge to $c \ne v$ in $\partial H$.

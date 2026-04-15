@@ -1,0 +1,42 @@
+% !TEX root = ../main.tex
+\section{Alone -- 27/1/2026}
+It turns out during the process, it might be that an induced step is not a 1-extension of a $\kk$.
+For example, consider the following graph:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figs/k222_percolating_not_1_extension}
+    \caption{An induced $\kk$ step that is not a 1-extension of a $\kk$.}
+    \label{fig:noninduced-not-1-extension}
+\end{figure}
+
+Notice in this graph $7,9$ can be omitted since they are of degree 3.
+We are left with a triangle $(5,6,11)$ that is connected to the $\kk$ with two edges per vertex.\\
+
+An interesting fact -- the graph $\kk$ with a triangle connected to it with two edges per vertex is rigid iff the triangle is not connected to the same pair of vertices in the $\kk$.
+Proof is done by brute force, probably easy.\\
+
+Let us prove it anyway.\\
+
+Let the $\kk$ be on vertices $1,2,3,4,5,6$ and the triangle on vertices $a,b,c$.
+Let $(x_a, y_a)$ denote the pair in the $\kk$ that $a$ is connected to, and similarly for $b,c$.
+Construct the graph as follows.
+Add $a$ to $x_a, y_a, x_b$.
+This is a $0$-extension.
+Then, add $b$ to $a, x_b, y_b, x_c$, while removing the edge $(a,x_b)$.
+This is a $1$-extension.
+Finally, add $c$ to $a, b, x_c, y_c$, while removing the edge $(b,x_c)$.
+This is again a $1$-extension.
+
+Why does this enforce one pair to be different?
+$a$ is connected to $3$ vertices in the $\kk$, and so one of these edges must be removed.
+In order to remove it, we must perform a $1$-extension, removing one of these edges.
+This means that $b$ is connected to $a$, and three other vertices in the $\kk$ -- one of these edges must be removed as well.
+Then, when $c$ is added, it must be connected to the remaining edge, which is a different vertex, meaning at least one pair is different.\\
+
+Yuval suggests the following question we can start from.
+Consider a graph made of a $\kk$, and a large clique.
+We do not know what edges are between them.
+Assume that after running $\kk$ percolation, the $\kk$ becomes a clique (this does not assume the graph percolates).
+Is it true that when removing an edge from the $\kk$, the rank of the rigidity matrix is preserved?\\
+
+Notice this means there are at least $4$ edges in the cut, whereas this is tight.

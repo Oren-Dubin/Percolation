@@ -1,0 +1,52 @@
+% !TEX root = ../main.tex
+\section{Alone -- 4/11/2024}
+The question we started researching is:
+\begin{itemize}
+    \item Let $H$ be a small graph. Take a graph $G(n,p)$, and for every copy of $H$ minus an edge, complete the edge. Repeat until there are no such copies, or all edges are filled in. What is the threshold?
+
+    \item Another question, $G$ is called $H$-percolating if at the end all edges are present. What is the smallest number of edges in an $n$--vertex $H$--percolating graph? Maybe $H = K_{2,2,2}$?
+\end{itemize}
+
+For an upper bound on the minimal number of edges needed in a graph $G\subseteq K_n$, such that it is $K_{2,2,2}$--percolating, we show $|E| \le 3n + O(1)$.
+
+The construction is as such:
+\begin{enumerate}
+    \item Three sets of vertices: 
+    \begin{equation}
+        A = \{v_1, v_2\} \quad B = \{v_3,v_4\} \quad C = \{v_5,v_6\} 
+    \end{equation}
+    All edges between the $6$ vertices are present.
+    \item A vertex $v_7$, connected to $A,B,C$ with all edges.
+    \item All vertices $v_i$ for $i\ge 8$, connected to $C$ with two edges, and to $A$ with one edge.
+\end{enumerate}
+
+The graph looks like:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figs/K_222 perc.jpg}
+
+\end{figure}
+
+The proof $G$ is $K_{2,2,2}$ percolating will come in a few steps. First, we complete all edges to $A$. Then, all edges between $v_{i}, v_j: i,j \ge 7$ are completed. Afterwards, all edges to $B$ are completed. This will ensure every possible edge is present, and that we've reached $K_n$.
+\begin{enumerate}
+    \item Completion of edges to $A$. Let $i \ge 8$, and consider the graph on
+    \begin{equation}
+        \{v_i, v_7\} \cup A \cup C \supseteq K_{2,2,2}^-
+    \end{equation}
+    Therefore, the missing edge from $v_i$ to $A$ is completed, and $A$ has all edges.
+
+    \item Let $i \ne j \ge 7$. Here the suitable graph is:
+    \begin{equation}
+        \{v_i, v_1\} \cup \{v_2, v_6\} \cup \{v_j, v_5\} \supseteq K_{2,2,2}^-
+    \end{equation}
+    The missing edge to complete the graph to $K_{2,2,2}$ is $(v_i, v_j)$, and so all edges of this form are added.
+
+    \item Now we complete all edges to $B$. Let $i \in \{3,4\}, j \ge 8$. The graph is:
+    \begin{equation}
+        \{v_j, v_7\} \cup A \cup \{v_i, v_5\} \supseteq K_{2,2,2}^-
+    \end{equation}
+    The missing edge here is $(v_i, v_j)$, and so all edges of this form are added as well.
+\end{enumerate}
+
+After this process, all edges were covered, and the graph is $K_n$, proving the graph is $K_{2,2,2}^-$ percolating.\\
+The number of initial edges is $3n+O(1)$.

@@ -1,0 +1,66 @@
+% !TEX root = ../main.tex
+\section{Meetings -- 18/11/2025}
+We saw in the meeting the following theorem:
+{\theorem Let $G$ be $K_5$ percolating, and let $e=(u,v) \in E$. Then, there exist $a,b \in V$, such that if $e$ is removed, and an added vertex $w$ is connected to $u,v,a,b$, the new graph $\til G$ is $K_5$ percolating.}
+\proof
+Let us run the percolation process on $G\setminus e$. If the process reached $K_{n}$, all is well and the proof is complete: $\til G$ will obviously percolate as well.\\
+Now assume $G\setminus e$ did not percolate all the way, and the edge $(x,y)$ was not completed, where there might be an overlap between $(x,y), (u,v)$. WLOG, we take $(x,y)$ to be the next edge to be added if $e$ was included. Therefore, with $e$ present, $(u,v)$ participates in a $K_5^-$. Mark the vertices in it by $u,v,x,y,a$. If there is an overlap between $x,y,u,v$, add an arbitrary vertex to the set. Then, adding the vertex $w$ and connecting the edges $(w,u),(w,v),(w,x),(w,a)$, one notices this creates a $K_5^-$ where $(u,v)$ is the missing edge. $(u,v)$ will then be added, and the graph will percolate all the way. $w$ has degree $4$, and so all of the edges including $w$ will be present as well, proving the theorem.
+
+
+{\theorem Let $G$ be $\kk$ percolating, and let $e=(u,v) \in E$ be critical. Then, there exist $a,b \in V$, such that if $e$ is removed, and an added vertex $w$ is connected to $u,v,a,b$, the new graph $\til G$ is $\kk$ percolating.}
+\proof  We sketch the graph $\kk^-$ as:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\linewidth]{Figs/K222 proof one edge removed all possibilities/no edges deleted.png}
+    \caption{$\kk$ with the edge $(x,y)$ removed.}
+    \label{fig:K222-}
+\end{figure}
+As in before, percolate $G\setminus e$ until stopping. If $K_n$ was reached, we are done. Otherwise, some edge $x,y$ was next to be completed, had $e$ been present, and now it was not completed.
+This happens in one of the following scenarios:
+
+\begin{enumerate}
+    \item The edge is $(u,v)$ as in the \cref{fig:K222-}, or any one of its symmetries: $(u,a), (v,b), (b,a)$. In this case, a vertex $w$ will be added as such (we plot only the relevant vertices):
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{Figs/K222 proof one edge removed all possibilities/uv in the middle.png}
+        \caption{A restriction of $G$ without $(x,y)$ and an added vertex $w$ to relevant edges, proves $(u,v)$ will percolate next.}
+    \end{figure}
+    By this method of addition, one immediately notices $(u,v)$ will be added next, and so the rest of the graph will percolate.
+
+    \item The edge is $(u,x)$ as in \cref{fig:K222-}, or any one of its symmetries: $(u,y), (y,b), (b,x)$. In this case the addition of $w$ will be in the form:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{Figs/K222 proof one edge removed all possibilities/Outer edge deleted.png}
+        \caption{A restriction of $G$ without $(u,x)$ and an added vertex $w$ to relevant edges, proves $(u,v)$ will percolate next.}
+    \end{figure}
+    Then, $u,x$ is added next and so the rest of the graph percolates.
+
+    \item Third case, $e = (v,a)$. The addition looks like:
+    \begin{figure}
+        \centering
+        \includegraphics[width=0.5\linewidth]{Figs/K222 proof one edge removed all possibilities/Inner edge removed.png}
+        \caption{A restriction of $G$ without $(x,y)$ and an added vertex $w$ to relevant edges, proves $(u,v)$ will percolate next.}
+    \end{figure}
+
+    Then, $v,a$ is added next and so the rest of the graph percolates.
+
+    \item Final case, $e = (v,x)$. The addition looks like:
+    \begin{figure}[H]
+        \centering
+        \includegraphics[width=0.5\linewidth]{Figs/K222 proof one edge removed all possibilities/graph (9).png}
+        \caption{A restriction of $G$ without $(x,v)$ and an added vertex $w$ to relevant edges, proves $(u,v)$ will percolate next.}
+    \end{figure}
+    
+\end{enumerate}
+
+We've went over all possible edge removals (up to symmetries), and in each case, the addition of $w$ is possible. This completes the proof.
+
+
+\vspace{3cm}
+
+Another question was suggested, and I will attempt proving it. The question is:
+\begin{itemize}
+    \item Let $G$ be $\kk$ percolating, and let $e=(u,v), e'=(x,y) \in E$ be disjoint. Then, there exists $a \in V$, such that if $e,e'$ are removed, and an added vertex $w$ is connected to $u,v,x,y,a$, the new graph $\til G$ is $\kk$ percolating.
+\end{itemize}
+
+The second thing to do is run a simulation to check if there exists a graph which is $\kk$ percolating and not $K_5$ percolating. This can be done using one/ both of the theorems from above.

@@ -1,0 +1,40 @@
+% !TEX root = ../main.tex
+\section{Meeting -- 10/11/2025}
+A few topics were mentioned this meeting. First, we show the upper bound of $3n-6$, for a $K_{2,2,2}$ percolating graph.
+\theorem (Well known) The weak saturation number $wsat(n, K_{2,2,2})$ satisfies $wsat(n, K_{2,2,2}) \le 3n-6$. It is conjectured this is tight.
+
+\proof We present a graph on $n$ vertices and $3n-6$ edges, which is $K_{2,2,2}$ weakly saturated.\\
+
+There are $6$ vertices $v_1\dots v_6$ forming a $K_{2,2,2}^-$, with one added edge in between a set. This can be formally states by: Three sets of vertices, $A = \{a_1,a_2\} \dots C = \{c_1,c_2\}$. The graph is a complete tripartite graph on $A\cup B \cup C$, with the edge $(a_1, b_1)$ removed, and with the edge $(a_1,a_2)$ added. We mark this graph by $\kk^{\pm}$.
+
+
+For $i \ge 7$, we connect $v_i$ to $v_{i-1}, v_{i-2}, v_{i-3}$.
+in the $K_{2,2,2}^\pm$ there are $12$ edges, and for every $i \ge 7$, we assign the added edges to it. That is, each such vertex donates $3$ edges. Overall,
+\begin{equation}
+    |E| = 12+3(n-6) = 3n-6
+\end{equation}
+
+proof this percolates: It is not hard to convince ourselves the $\kk^\pm$ will percolate to $K_6$. After that, by induction assume the graph with $v_{k-1}$ added to it percolates to $K_{k-1}$. When adding $v_k$ and connecting it with three vertices, this will percolate to $K_k$, and so the graph indeed percolates to $K_n$. $\qed$
+
+\vspace{1.5cm}
+
+Two questions were raised:
+\begin{enumerate}
+    \item Is it true/false that every $\kk$ percolating graph is rigid in $\R^3$?
+
+    \item Given a graph with $n \ge 7$ and a vertex with degree $3$, the graph is $K_{2,2,2}$ percolating. Without the vertex, is the graph percolating?
+\end{enumerate}
+
+
+
+
+
+
+
+
+
+
+
+
+
+

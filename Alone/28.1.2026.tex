@@ -1,0 +1,58 @@
+% !TEX root = ../main.tex
+\section{Alone -- 28/1/2026}
+Continuing from yesterday, I tried to prove Yuval's suggestion.
+I ran a script that creates a $\kk$ and a $K_7$ which are disjoint.
+Then, it samples some edges in the cut, and dumps the graph if the $\kk$ does not percolate to a clique.
+Then, it checks the rigidity rank of the graph, and compares it to the rank of the graph, when an edge from the $\kk$ is deleted.
+
+For $1000$ iterations, all ranks were the same, before and after deleting an edge from the $\kk$.\\
+
+Sadly, here is the counter-example for Yuval's suggestion:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.77\textwidth]{Figs/k222_kn_cut_refutation}
+    \caption{There are two non-appearing vertices, $a,b$, that form a $K_5$ with $x,y,z$.
+    The edge $(0,1)$ is added in a percolation step, and consequently the graph on $0-5$ becomes a clique.
+    The graph is rigid, but if the edge $(0,4)$ were to be removed, the graph would loose rigidity.}
+    \label{fig:k222_kn_cut_refutation}
+\end{figure}
+
+The attempt is now to solve the following problem:
+Given a $\kk$ and a clique connected somehow, and that the graph is percolating, and the next edge to be added is inside the $\kk$, is it true that the removal of any edge from the $\kk$ will keep the rigidity rank the same?
+
+Let the $\kk$ be labeled on $1-6$, and the clique on $x_1\dots x_r$.\\
+
+Say the edge to be added is $(1,2)$.
+\begin{itemize}
+    \item If the witness for the addition of the edge has $4$ vertices in the clique -- the witness is $1,2,x_a,x_b,x_c,x_d$, this is solved.
+    $(x_a,x_b,x_c,x_d)$ form a $K_4$, and so, the witness is actually noninduced -- a $\kk^+$.
+    Assume now some edge $(i,j)$ is removed from the $\kk$.
+    This results in a nontrivial motion of the $\kk$ vertices, of dimension $1$.
+    In fact, the motion changes the distance between $1$ and $2$. {\color{red} NEED TO CHECK THIS CAREFULLY.}
+    However, since the witness is noninduced, it on itself is rigid, and forces the distance between $1$ and $2$ to be fixed.
+    Thus, the removal of $(i,j)$ does not change the rigidity rank of the graph.
+
+    \item {\color{blue} This was brute forced.}
+    If the witness for the addition has only one vertex from the clique, say $x$, then $x$ has degree at least $4$ into the $\kk$.
+    Let $(i,j)$ be the removed edge from the $\kk$.
+    \begin{itemize}
+        \item If $x$ is not connected to $1,2$, its neighbors in the $\kk$ are $3,4,5,6$.
+        Create a new graph $H$, which is obtained by $G$, with the addition of $(3,4)$, and without $x$.
+        Then, $H$ contains a $\kk^\pm$ inside of it, on the sets $\{1,3\}, \{2,4\}, \{5,6\}$.
+        $H$ is the following graph.
+        \begin{figure}[H]
+            \centering
+            \includegraphics[width=0.5\textwidth]{Figs/k222++-}
+            \caption{The graph $H$.}
+        \end{figure}
+
+        $H$ is surely rigid, since it contains a $\kk^\pm$.
+        Notice, $G$ is a $1$-extension of $H$, obtained by adding the vertex $x$, and connecting it to $3,4,5,6$, while removing the edge $(3,4)$.
+        Thus, $G$ is also rigid.
+
+        \item If $x$ is connected to both $1,2$, then the graph $G$ is a $1$-extension of a $\kk^+$, obtained by removing $x$ and adding the edge $(1,2)$.
+        Thus, $G$ is rigid.
+
+            {\color{red}THESE ARE INCORRECT, THE DELETION OF THE EDGE IS NOT CONSIDERED.}
+    \end{itemize}
+\end{itemize}

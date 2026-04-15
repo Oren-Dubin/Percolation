@@ -1,0 +1,19 @@
+% !TEX root = ../main.tex
+\section{Alone -- 11/11/2025}
+In order to not get mixed up again, here is an illustrated proof that $K_{2,2,2}^\pm$ is $\kk$--percolating. $\kk^\pm$ stands for $\kk$ with one edge removed and a different one added.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figs/k_222pm proof.jpeg}
+    \caption{The correct order to read is top left, top right, bottom right, bottom left. Dotted lines in the top left stand for edges that were percolated. All three missing edges were added successfully.}
+\end{figure}
+
+I've written a code snippet to check if a graph is $K_{2,2,2}$ -- percolating. It is attached to this project.
+
+After an exhaustive search, we've found a graph $G$ with a vertex of degree $3$. The graph is $\kk$ percolating, while $G\setminus \{v\}$ is not. This is the counter example:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figs/Graph with deg three counterexample.png}
+    \caption{The graph is $\kk$--percolating, but without the vertex $6$ it is not.}
+\end{figure}
+
+After some thought, it seems that every counterexample for this is $K_5$--percolating. Maybe we are onto something.

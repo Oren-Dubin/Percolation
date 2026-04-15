@@ -1,0 +1,44 @@
+% !TEX root = ../main.tex
+\section{Meetings -- 23/12/2025}
+We restrict attention to the case where $v$ is connected to three vertices, which do not form a clique together.
+WLOG the edges $(1,2), (2,3)$ exist.
+The next edge added must be $(v,4)$, and it must be added using a $\kk$ step.
+That is, there exists some $x$ such that $(v,1,2,3,4,x)$ form a $\kk^-$, the missing edge being $(v,4)$.\\
+We notice that this means $x$ is connected to $1,2,3,4$, which are all of $v$'s neighbours.
+This motivates us to define $x$ to {\em dominate} $v$ if $x$ is connected to all of $v$'s neighbours.\\
+
+In fact, domination is an attribute that remains relevant throughout the process.
+
+\begin{lemma}\label{lem:domination_persists}
+    Let $x$ be the dominating vertex for $v$ when the edge $(v,4)$ is added.
+    Then, should the edge $(v,x)$ be completed, $x$ will keep on dominating $v$.
+\end{lemma}
+\begin{proof}
+    Since $(v,x)$ was added, now $(v,1,2,3,x)$ form a $K_5^-$, missing the edge $(1,3)$.\\
+    From here, while keeping $v$ in the picture, any neighbor of $v$ will join the clique of the base of $v$.
+    Since $x$ is part of the base, it will be connected to any vertex in the base, and thus to any neighbor of $v$.
+\end{proof}
+\begin{theorem}
+    Let $v$ be of degree $3$, not part of a $K_4$.
+    Then, there exists a {\em dominating} vertex $x$, which remains {\em dominating} throughout the entire process.
+\end{theorem}
+\begin{proof}
+    The next added edge must be $(v,4)$, added via a $\kk$ step with some $x$.
+    Then, $x$ is connected to all of $v$'s neighbours.
+    Now, consider any future step that adds an edge $(v,y)$.
+    If the step did not use $x$, then by symmetry one could substitute $x$ instead of $v$ in the structure used to add $(v,y)$, showing that $x$ is connected to $y$ as well.
+
+    We are left with the case where the step adding $(v,y)$ used $x$.
+    If the step was a $K_5$ step, then $x$ is connected to $y$ by definition.
+    For the $\kk$ step, there are two options.
+    \begin{itemize}
+        \item If $(x,y)$ form an edge, then we are done.
+        \item If not, then in the $\kk$ $x,y$ are a pair.
+        Therefore, $(v,x)$ was added some steps ago.
+        By Lemma~\ref{lem:domination_persists}, $x$ will dominate $v$ in this case.
+    \end{itemize}
+    Therefore $x$ remains dominating throughout the entire process.
+\end{proof}
+
+Looking back, this is trivial.
+Since we've assumed the graph with $v$ is percolating, eventually all edges $(v,y)$ will be added.

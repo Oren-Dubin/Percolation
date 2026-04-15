@@ -1,0 +1,21 @@
+% !TEX root = ../main.tex
+\section{Alone -- 5/3/2026}
+We need to complete the case of $|\partial K| = 3,4$.\\
+First, we establish the following claim, which was discussed implicitly many times.
+\begin{definition}
+    A graph $G$ is called {\em $k$-gathered}, if there are $k$ vertices in $G$, such that after the removal of them, $G$ becomes disconnected.
+\end{definition}
+
+\begin{theorem}
+    Let $G$ be $2$-gathered.
+    Then, $G$ is not percolating.
+\end{theorem}
+\begin{proof}
+    Since percolation is monotone, we can assume both sides are cliques.
+    That is, $V(G) = V_1\cup V_2$, with $V_1\cap V_2 = \{u,v\}$, and $V_1,V_2$ are cliques.\\
+    Now, take two vertices $w_1 \in V_1\setminus \{u,v\}$ and $w_2 \in V_2\setminus \{u,v\}$.
+    Notice that in the witness, $u,v$ must appear as a pair, as they are the only vertices connecting the two sides, and so they must be connected to $w_1,w_2$ in the witness.\\
+    However, both $w_1, w_2$ have another neighbor, which must be in the respective side.\\
+    Two vertices from different sides cannot be connected, and so the witness is illegal, a contradiction.\\
+    Thus, no edge can be added, and the graph cannot percolate.
+\end{proof}

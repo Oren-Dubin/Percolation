@@ -1,0 +1,17 @@
+% !TEX root = ../main.tex
+\section{Alone -- 19.1.2026}
+In the last meeting which was stretched to today by me, we've seen that there is a graph such that in the $\kk$ percolation process, an edge is added when $v$ is in the graph, and cannot be added when $v$ is not in the graph.
+The graph is the following:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.75\linewidth]{Figs/refutation_percolation_without_v}
+    \caption{$v=0, x=1$. The edge $(5,7)$ is added with $v$, and not without.}
+    \label{fig:graph-refuting-percolation-without-v}
+\end{figure}
+
+This graph percolates the edge $(5,7)$ when $v$ is in the graph, but does not percolate it when $v$ is not in the graph.
+This will be used to refute the conjecture that if an edge is added in the $\kk$ percolation process with $v$, then it is also added without $v$.
+
+In order to complete the fourth nail in our grave, it is left to find a graph that percolates with $v$ but not without $v$.
+
+Now I will concentrate on simulating nicely some $\kk$ percolating graphs.

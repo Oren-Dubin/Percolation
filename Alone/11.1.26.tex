@@ -1,0 +1,54 @@
+% !TEX root = ../main.tex
+\section{Alone -- 11/1/26}
+It seems as if a possible path to success will be passing through rigidity in $\R^3$.
+Until noted otherwise, we will work in $\R^3$.
+It is well known that in rigid graphs, $|E| \ge 3|V|-6$.
+A theorem, which I think was stated in~\cite{cruickshank2025rigiditygraphsframeworksmatroid}, is as follows.
+We attach an independent proof, which is elementary.
+\begin{theorem}
+    Let $G$, supported on $\ge 4$ vertices be rigid, and let $v\in V$ be of degree $3$.
+    Then, $G-v$ is rigid.
+\end{theorem}
+\begin{proof}
+    Let $G$ be rigid, and take any generic realization $p : V \to \R^3$.
+    For an edge $e=(i,j)$, the length of the edge is given by $\|p_i-p_j\|^2$.
+    Differentiating this w.r.t time, we get
+    \begin{equation}
+        \left(p_i-p_j\right)\cdot \left(\dot p_i - \dot p_j\right) = 0
+    \end{equation}
+
+    Since $G$ is rigid, the solution space of the above system has dimension $6$ (the dimension of the space of rigid motions in $\R^3$).
+    That is, every velocity vector $\dot p = (\dot p_1, \dots \dot p_n)$ is a linear combination of $6$ basis velocity vectors, corresponding to $3$ translations and $3$ rotations.\\
+
+    Now, consider the subgraph $G' = G-v$.
+    Assuming it is not rigid, there is a generic realization $q : V\setminus \{v\} \to \R^3$ such that the solution space of the corresponding system has dimension $\ge 7$ -- i.e, it is not trivial.\\
+
+    We take $q$, and extend it to a realization $p': V \to \R^3$, as follows.
+    \begin{equation}
+        \forall u \in V\setminus \{v\}, p'_u = q_u; \quad \dot p'_u = \dot q_u
+    \end{equation}
+
+    For $v$, we choose $p_v$ in general position w.r.t $\{p'_u\}$.\\
+    Now, the lengths of the edges incident to $v$ must be preserved.
+    For $u \in \Ga(v)$, we have
+    \begin{equation}
+        \left(p_v - p_u\right) \cdot \left(\dot p_v - \dot p_u\right) = 0 \Ra \left(p_v - p_u\right) \cdot \dot p_v = \left(p_v - p_u\right) \cdot \dot p_u
+    \end{equation}
+    This is a system of $3$ equations in the $3$ unknowns $\dot p_v$.
+    Since $p_v$ is in general position w.r.t $\{p'_u\}$, the vectors $\{p_v - p_u : u \in \Ga(v)\}$ are linearly independent, and the system has a unique solution.\\
+
+    Therefore, the extended realization $p$ admits all edge constraints.\\
+    It is left to argue $p$ is non-trivial.
+    Suppose otherwise - assume $p$ is trivial, and acts by a rigid motion.
+    Restricting $p$ to $G-v$, we get $q$, which is non-trivial by assumption.
+    This is a contradiction, and we are done.
+\end{proof}
+
+It is not obvious to me how to utilize this theorem to prove anything about percolation lower bounds, however it is surprisingly close to Bollobas' proof.
+
+Another closely related concept is $1$-extension.
+Given a graph $G$, a $1$-extension on an edge $e=(a,b)$ is the operation of removing $e$, adding a new vertex $v$, and connecting it to $a,b$ and some other vertex $c$.
+It is known that $1$-extensions preserve rigidity in $\R^3$, as can be seen in \cite{cruickshank2025rigiditygraphsframeworksmatroid}.
+
+
+

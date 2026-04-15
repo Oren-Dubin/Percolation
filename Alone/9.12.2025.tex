@@ -1,0 +1,42 @@
+% !TEX root = ../main.tex
+\section{Alone -- 9/12/2025}
+This in an attempt to continue the ideas of the proof of the conjecture.
+For $deg(v)=3$, we consider edges that could percolate using $v$.
+For an edge $(3,4)$ to be added for example, there are several paths that could lead to it.
+\begin{enumerate}
+    \item The edge $(3,4)$  was completed in a $K_5$ step.
+    Assuming it is the first edge from the base added using $v$,
+    then $4$ cannot be a part of a $K_5^-$ together with $3$ that does not include $v$, as otherwise $v$ would be obsolete.
+   We can now consider the $K_5$ that added $(3,4)$.
+    In order for that to happen, the edge $(v,4)$ must be present first.
+    There are again two cases for that edge:
+    \begin{enumerate}
+        \item The edge $(v,4)$ was completed in a $K_5$ step.
+        Since the edge $(3,4)$ is not present, there must be an auxiliary vertex aux that formed the $K_5$ with $v,4$.
+        However, taking $4$ to be the first added edge of the form $(v,4)$, we see that there cannot be such aux, since $(v,aux)$ is a non-edge.
+        This invalidates this case. \label{adding v4 in K5 step}
+
+        \item The edge $(v,4)$ was completed in a $\kk$ step.
+        Since $(3,4)$ will be completed in a $K_5$ step, that means $(1,2,3)$ form a clique.
+        Using the fact that $(v,4)$ is completed in a $\kk$ step, there must be a vertex aux, such that $(v,1,2,3,4,aux)$ form a $\kk^-$.
+        $(v,aux)$ is a non-edge, and so $aux$ is connected to $1,2,3,4$.
+        Looking at the subgraph $(1,2,3,4,aux)$, we see it is a $K_5^-$, the missing edge being $(3,4)$.
+        Therefore, in this case, $v$ is obsolete, and $(3,4)$ would have been added without it.
+    \end{enumerate}
+    \item The edge $(3,4)$ was completed in a $\kk$ step.
+    Again, in order to obtain that, $(v,4)$ must be present first.
+    We again consider the two cases for $(v,4)$:
+    \begin{enumerate}
+        \item The edge $(v,4)$ was completed in a $K_5$ step.
+        This is similar to case~\ref{adding v4 in K5 step}, and we can use the same argument to invalidate this case.
+        \item The edge $(v,4)$ was completed in a $\kk$ step.
+        This is the interesting case, since we may assume other vertices helped us.
+        Say $aux_i$ are the auxiliary vertices that helped add $(3,4)$.
+        In order for them to be relevant, $v$ must be connected to all of them.
+        Order $aux_i$ by the order of addition, then consider the first one, $aux_1$.
+        The addition may have used another vertex $aux_1'$.
+    \end{enumerate}
+\end{enumerate}
+
+Notice, this is somewhat flawed.
+

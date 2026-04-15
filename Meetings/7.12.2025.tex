@@ -1,0 +1,49 @@
+% !TEX root = ../main.tex
+\section{Meeting -- 7/12/2025}
+In this meeting an interesting idea was proposed.
+Instead of thinking of regular percolation ($\kk$ or $K_5$) for example, we define the double percolation model as follows:
+
+\begin{definition}
+    Let $G$ be a graph.
+    We say $G$ is $(F,H)$ percolating if the process of percolation where at each step either an $F$-percolation step is used, or $H$-percolation step is used, results in the complete graph.
+\end{definition}
+
+This may be used for example by noticing that if $G$ is $\kk$ percolating, it is $(\kk, K_5)$ percolating as well.
+
+\begin{definition}
+    The weak double saturation number $wsat(n,F,H)$ is defined as the minimum number of edges in a graph $G$ on $n$ vertices such that $G$ is $(F,H)$ percolating.
+\end{definition}
+
+\begin{observation}
+    If we prove that $wsat(n,\kk,K_5) = 3n-6$, we are done.
+    This follows from the immediate observation that $wsat(n,\kk,K_5) \leq wsat(n,\kk)$.
+\end{observation}
+
+My task is to try and shows the following conjecture.
+\begin{conjecture}
+    Let $G$ be a graph on $n$ vertices that is $(\kk,K_5)$ percolating.
+    Further assume $|E| \le 3n-6$.
+    Then, if $v\in V$ has degree $3$, $G-v$ is also $(\kk,K_5)$ percolating.
+\end{conjecture}
+
+Here is an attempt to prove it.
+Let $G$ be a graph on $n$ vertices that is $(\kk,K_5)$ percolating with $|E| \le 3n-6$.
+Let $v\in V$ be a vertex of degree $3$.
+Denote its neighbors by $1,2,3$.
+Take $G-v$ to be maximally percolated, and only then add $v$.
+Further, make as many $K_5$ percolation steps as possible after adding $v$, until no more $K_5$ steps are possible.
+If needed, take $v$ differently.
+The essence is that now, the next step must be a $\kk$ step.\\
+
+$v$ is of degree $3$, therefore the only step possible is to add an edge $(v,4)$.
+This can be done by an auxiliary vertex aux, which together with $v,1,2,3,4$ forms a $\kk^{-1}$, the missing edge being $(v,4)$.\\
+
+This is to say, if $(1,2,3), (2,3,4)$ are cliques, and aux knows everyone except for $v$, then $(v,4)$ will be added, and then $(4,1)$ will be added.
+But in this case $v$ is obsolete, since $(1,2,3,4, aux)$ form a $K_5^-$, where the missing edge is $(1,4)$.
+
+We try to put in text all the cases for which after two steps, an edge touching the base is added.
+
+
+
+
+

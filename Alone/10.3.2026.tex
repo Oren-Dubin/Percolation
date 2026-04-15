@@ -1,0 +1,62 @@
+% !TEX root = ../main.tex
+\section{Alone -- 10/3/2026}
+We continue the proof of \cref{theorem: boundary}.\\
+We show by a pretty nice argument that $H^\circ \ne \emptyset$, and so the same argument can be applied to show $|\partial H| \le 4$.\\
+
+Assume for contradiction $|\partial H| \ge 5$.\\
+It is clear that if $H^\circ = \emptyset$, the symmetric argument can be applied, by using the non-used vertex in the boundary to replace any added edge.\\
+Then, if $H=\partial H$, which is to say $H^\circ = \emptyset$, add a vertex $h$, and connect it to every vertex in $H$.
+Mark the new graphs $G_+, H_+$, respectively.\\
+
+We claim that $G$ percolates iff $G_+$ percolates.
+Since this is correct, and in $\partial G_+$ in order for it not to percolate, $|\partial H_+| \le 4$, this will prove $|\partial H| = |\partial H_+| \le 4$, as requested.\\
+
+Assume $G$ percolates.
+Then, after percolating it, we are left with a clique, and a vertex attached to it, of degree $\ge 5$.
+This structure is of course percolating, and so $G_+$ percolates.\\
+
+Assume $G$ does not percolate, and for contradiction assume $G_+$ does percolate.\\
+Let $e$ be a non-edge in $G$, be the first edge in the percolation process of $G_+$ that is added, and in $G$ it does not percolate.\\
+Take a look at the witness for that edge $e$.\\
+If $h$ does not participate in the witness, the witness is present in the percolated graph of $G$, as $e$ is the first edge.
+Thus, the edge would have been added in $G$, a contradiction.\\
+
+Therefore, $h$ participates in the witness.\\
+Notice, $e$ must connect between a vertex from $K$ to a vertex from $H$, and the witness must include $h$.
+Thus, the witness has at most $4$ other vertices from $H$, meaning there is an {\em unused} vertex $r \in H$.\\
+
+Notice, $r$ dominates $h$, and so it can be replaced in the witness, meaning this witness was present in the percolated graph of $G$, and so the edge $e$ could have been added in $G$, a contradiction.\\
+
+In both cases we've reached a contradiction, and so if $G$ does not percolate, $G_+$ does not percolate as well, completing the iff statement.\\
+
+Thus we've reduced the problem to $|\partial K|, |\partial H| = 3, 4$.
+
+\begin{itemize}
+    \item The case $|\partial K| = 3$.
+    We mark $\partial K = \{a,b,c\}$, and $v \in \partial H$, and $u \in K$.\\
+    Notice that if every vertex in $\partial H$ has degree $3$ into $\partial K$, then all edges in $\partial G$ are present, and the boundary is a clique.\\
+    Therefore, there is a vertex $v$ of degree at most $2$ into $\partial K$, which will be connected to $u \in K^\circ$.\\
+    Thus, each witness for the edge $(u,v)$ must contain another vertex from $H$, meaning there are at most $4$ vertices from $K$ in the witness.\\
+    It is clear there isn't any other vertex $w\in K^\circ$ participating in the witness, as it must be connected to at least one of the two vertices in $H$, making $w\in \partial K$.\\
+    This implies the witness has precisely $4$ vertices from $K$, as $u$ must have degree at least $3$ in the witness.\\
+
+    The witness then consists of $u,a,b,c,v$, and another vertex $d\in \partial H$.\\
+    They are a witness, and so constitute a $\kk$ with pairs $\{u,d\}, \{v,a\}, \{b,c\}$.
+    Now, consider another vertex $e\in \partial H$, and moreover, consider the graph on $a,b,c,d,e,v$. \\
+    As $e$ is in the boundary, it has at least one edge to $\partial K$.
+    \begin{itemize}
+        \item If $(e,a) \in G$, the graph on $a,b,c,d,e,v$ is a $\kk^\pm$ on the pairs $\{e,c\}, \{b,d\}, \{a,v\}$, the missing edge being $(e,b)$, the extra edge $(b,d)$.\\
+        Therefore, as $\kk^\pm$ is percolating, all edges will be completed, and $a,b,c,d,e,v$ becomes a clique.
+
+        \item If $(e,b) \in G$, the graph on $a,b,c,d,e,v$ is a $\kk^\pm$ on the pairs $\{e,c\}, \{a,v\}, \{b,d\}$, the missing edge being $(e,a)$, the extra edge $(b,d)$.
+        Therefore, as $\kk^\pm$ is percolating, all edges will be completed, and $a,b,c,d,e,v$ becomes a clique.
+        \item If $(e,c) \in G$, symmetric to the last case.
+    \end{itemize}
+    We've seen that in all cases $a,b,c,d,e,v$ becomes a clique upon percolating $\partial G$.\\
+    Now, for any other vertex $w\in \partial H$, it has degree $3$ into said clique -- it is connected to $d,e,v$, and so in the percolation it would join the clique.\\
+    All the vertices from $\partial K$ are in the clique, and every vertex from $\partial H$ joins the clique -- this means, $\partial G$ is percolating, a contradiction.
+
+    \item The case $|\partial K| = 4, |\partial H|=3$.
+    We apply again the added vertex trick, adding $h$ to the clique $H$.\\
+    When adding an edge from $h$ to some vertex in $\partial K$, all three vertices from $\partial H$ participate,
+\end{itemize}

@@ -1,0 +1,51 @@
+\section{Alone -- 13/4/2026}
+We note that in the lemma we tried to prove, it fails at the case $|\partial K| = |\partial H| = 4$, as the following graph percolates.
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=.5]{C:/Oren/Academy/Thesis/Latex Percolation/Figs/contradiction-for-degrees-3}
+    \caption{Both sides are cliques. $x = 0, v = 4$. The graph does percolate, however, $\partial G$ does not.}
+    \label{fig:contradiction-for-degrees-3}
+\end{figure}
+
+Notice, if in $\partial K$ there is a vertex of degree $3$, we can use the exact same argument to show that all the other vertices in $\partial K$ are of degree at most $1$.\\
+
+
+
+There is a contradiction to \cref{theorem: boundary}, which is given in the following graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=.5]{Figs/boundary contradiction}
+    \caption{Both sides are cliques. $x = 0, v = 4$. The graph does percolate, however, $\partial G$ does not.}
+    \label{fig:contradiction-for-theorem-boundary}
+\end{figure}
+
+In some sense, I believe this is the only contradiction.
+In the case $x \in \partial K, y \in H^\circ$, it works for $|\partial K| \ne 4$.
+If $|\partial K| = 4$, since $x$ is of degree $3$, all other vertices in $\partial K$ must have degree at most $1$.
+We quickly write the conditions for this graph, and show the contradicting graph is singular.
+\begin{itemize}
+    \item $v,x$ are of degree at least $3$ into the other side.
+    \item All other vertices are of degree $1$ into the other side.
+    \item The edges are not concentrated on a single vertex in the other side.
+    \item $|\partial K| = 4$.
+\end{itemize}
+
+First we show $|\partial H| = 4$.\\
+If $|\partial H| = 3$, all edges are concentrated on $x$, and so the graph cannot percolate, a contradiction.
+If $|\partial H| \ge 5$, $x$ is connected to everyone in $\partial H$, and so the edges are concentrated on $x$, a contradiction.\\
+
+By the non-concentration condition, there is a pair $\al \in \partial K, \be \in \partial H$, that are connected.\\
+If one of them is connected to $v$ or $x$, this breaks the degree condition.\\
+
+Therefore, we have edges:
+\begin{itemize}
+    \item $3$ edges from $v$.
+    \item $3$ edges from $x$.
+    \item $1$ edge $(\al, \be)$.
+\end{itemize}
+
+And that is it, by the degree condition.
+This describes precisely the graph in \cref{fig:contradiction-for-theorem-boundary}, and so we have shown that this is the only counterexample to \cref{theorem: boundary}, so far.
+
+Maybe this is wrong, as it uses an edge incident to $v$, which may not be in $\partial G$.

@@ -1,0 +1,11 @@
+% !TEX root = ../main.tex
+\section{Alone -- 9/11/2025}
+It seems as the following lemma will be useful.
+{\lemma (Lemma 3 in \cite{BaloghBollobasMorrisRiordan2012}, mentioned in \cite{balogh2015weak})  Let $F$ and $H$ be graphs and let $W$ be a vector space. Suppose that there exists a set $\{f_e : e \in E(F)\} \subseteq W$ such that for every copy $H'$ of $H$ in $F$ there are non-zero scalars $\{c_{e,H} : e \in E(H)\}$ such that $\sum_{e\in E(H)} c_{e,H}f_e =0$. Then
+\begin{equation}\label{eq:wsat lemma}
+    wsat(F,H) \ge \dim sp\{f_e : e \in E(F)\}
+\end{equation}}
+
+In simple terms, that means if it is possible to take a vector space and assign a vector to each edge, and further, each set corresponding to a copy of $H$ is linearly dependent, then \cref{eq:wsat lemma} holds.\\
+
+Notice it is easy to find such a set, for example setting each vector to be the same. The hard part is making the dimension as large as possible, in order to get as good as a lower bound as possible.

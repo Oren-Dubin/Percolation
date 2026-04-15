@@ -1,0 +1,81 @@
+\section*{Alone -- 14/4/2026}
+We return again to the case $x \in \partial K, y \in H^\circ$.
+A thing that was dropped in the proof -- it may be that $x$ has degree $3$ into $\partial H$, but this happens only {\em after} an edge to $v$ was percolated in $G$, and then our argument does not work.\\
+This is to say -- one needs to consider cases where this happened.
+
+This brings us to another contradiction to \cref{theorem: boundary}, which is given in the following graph.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[scale=.5]{Figs/second_refutation_boundary}
+    \caption{Both sides are cliques. $x = 0, v = 4$. The graph does percolate, however, $\partial G$ does not.}
+    \label{fig:second-contradiction-for-theorem-boundary}
+\end{figure}
+
+For future reference, the graph in \cref{fig:contradiction-for-theorem-boundary} will be called the first counterexample, and the graph in \cref{fig:second-contradiction-for-theorem-boundary} will be called the second counterexample.\\
+
+Return to the case $x \in \partial K, y \in H^\circ$.
+The argument fails if $(v,x)$ is not an edge, and then it does count as an edge, after it percolated.\\
+Thus, $|\partial K| = 4$, as otherwise $v$ would be connected to $x$.\\
+The proof that $x$ has degree $3$ stands, but that means that without $v$ it must have degree at least $2$.\\
+By the non-concentration condition, we know $|\partial H| \ge 4$, as otherwise all edges from $\partial H$ are concentrated on $x$.\\
+If $|\partial H| = 4$, we are in the second counterexample, as one vertex from $\partial H$ must have degree $3$, and not touch $x$, $x$ must have degree $2$, and one other vertex is left, which by non-concentration must not touch $x$ -- the second counterexample.\\
+
+Other cases are possible as well.
+For $|\partial H| \ge 5$, note that no vertex in $\partial K$ can have degree $3$, as all other edges to this vertex will percolate, contradicting the non-concentration condition with the degree condition.\\
+
+Notice that in the second counterexample, there are two vertices in $\partial K$ of degree $2$, and so we cannot connect to them.\\
+Mark $\partial K = \{x,1,2,3\}, \partial H = \{v,5,6,\dots\}$.
+For the cases $|\partial H| = 4,5,6$ one simply needs to take the previous counterexample, and add a vertex connected to a vertex of degree $1$ in $\partial K$.
+We set WLOG that for $|\partial H| = 4$, the vertex $7$ is connected to $3$ -- precisely the second counterexample.
+For $|\partial H| = 5$, the vertex $8$ is connected to $2$, and for $|\partial H| = 6$, the vertex $9$ is connected to $1$ -- the third and forth counterexamples, respectively.\\
+
+Notice, there aren't any other options for counterexamples, as the degree condition and non-concentration condition are quite restrictive.
+
+to summarize, we have the following counterexamples to \cref{theorem: boundary}:
+\begin{figure}[H]
+    \centering
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[height=0.22\textheight]{Figs/counterexamples boundary thm/first}
+        \caption{First counterexample.}
+        \label{fig:first-counterexample}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[height=0.22\textheight]{Figs/counterexamples boundary thm/second}
+        \caption{Second counterexample.}
+        \label{fig:second-counterexample}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[height=0.22\textheight]{Figs/counterexamples boundary thm/third}
+        \caption{Third counterexample.}
+        \label{fig:third-counterexample}
+    \end{subfigure}
+    \hfill
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[height=0.22\textheight]{Figs/counterexamples boundary thm/fourth}
+        \caption{Fourth counterexample.}
+        \label{fig:fourth-counterexample}
+    \end{subfigure}
+
+    \vspace{0.3cm}
+
+    \begin{subfigure}{0.45\textwidth}
+        \centering
+        \includegraphics[height=0.22\textheight]{Figs/counterexamples boundary thm/fifth}
+        \caption{Fifth counterexample.}
+        \label{fig:fifth-counterexample}
+    \end{subfigure}
+
+    \caption{The five counterexamples to \cref{theorem: boundary} (until now).
+    All sides are cliques. $x = 0, v = 4$. Addition of vertices to any side makes the graph percolate, however, $\partial G$ does not.}
+    \label{fig:counterexamples-to-theorem-boundary}
+\end{figure}

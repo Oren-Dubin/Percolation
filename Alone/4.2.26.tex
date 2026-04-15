@@ -1,0 +1,199 @@
+% !TEX root = ../main.tex
+\section{Alone -- 4/2/2026}
+We note a problem with the previous proof attempt.
+In the case where the witness has one vertex from the clique, not all such configurations are percolating.
+In fact, the following lemma asserts which configurations are percolating.
+\begin{lemma}\label{lem:percolation_k222_x}
+    Let $G$ be a graph containing a $\kk$ on vertices $1-6$, with parts $\{1,2\}, \{3,4\}, \{5,6\}$, and another vertex $x$ of degree at least $4$.
+    Then, $G$ is percolating iff $x$ has a neighbor in each part of the $\kk$.
+\end{lemma}
+\begin{proof}
+    Let $x$ be connected to $3,4,5,6$ WLOG.
+    The graph on $a,3,4,5,6,x$ for $a\in \{1,2\}$, cannot be a witness to any edge addition, as an addition would require taking a non-edge, and the rest of the vertices to form a $K_4^-$.
+    However, in the remaining $4$ vertices, there are two non-edges, so no addition can be made.
+
+    Now, why can't any addition be made for an edge including $1$ for example?
+    In this scenario, $x$ is a perfect replica of $2$, and so the graph on $1,3,4,5,6,x$, is simply a $\kk$, which cannot percolate any further.
+    This completes the only if part.
+
+    For the if part, let $x$ be connected to $1,3,5,6$ WLOG.
+    Take WLOG the graph on $1,2,3,5,6,x$, and notice it is a $\kk^+$ with parts $\{2,x\}, \{1,3\}, \{5,6\}$, where the edge $(1,3)$ is the extra one.
+    Thus the graph is percolating, and the percolation will continue to $4$ as well, meaning $G$ is percolating.
+\end{proof}
+\begin{observation}
+    \cref{lem:percolation_k222_x} implies that if $deg(x) \ge 5$, the graph is percolating.
+\end{observation}
+
+We continue with the proof attempt which we state clearly.
+\begin{theorem}
+    Let $H$ be a $\kk$ and a clique connected somehow, and let $H$ be percolating, and the next edge to be added is inside the $\kk$.
+    Then, the removal of any edge from the $\kk$ will keep the rigidity rank the same.
+\end{theorem}
+
+\begin{proof}
+Here is the attempt of the proof, some of it copied from the last section.
+Say the edge to be added is $(1,2)$, and the edge to be removed is $(i,j)$.
+It is crucial to note that $(1,2)$ is not in the graph $H$ yet.
+
+During the proof, we focus on the $\kk$ and the witness vertices.
+Claiming this structure is rigid after the deletion, means the entire graph did not lose rigidity rank.
+We denote the graph on the $\kk$ with its witness vertices as $G$.
+\begin{itemize}
+    \item If the witness for the addition of the edge $(1,2)$ contains four vertices from the clique,
+    say $\{x_a,x_b,x_c,x_d\}$, then these vertices induce a $K_4$.
+    Hence, the subgraph on $\{1,2,x_a,x_b,x_c,x_d\}$ is a $\kk^{\pm}$, and in particular is rigid.
+
+    Let $H$ be the graph obtained from $\kk$ by adding the edge $(1,2)$ and removing the edge
+    $(i,j)$.
+    Then $H$ is a $\kk^{\pm}$, and therefore rigid.
+
+    In $G$, the rigid subgraph induced by $\{1,2,x_a,x_b,x_c,x_d\}$ enforces the distance
+    between $1$ and $2$, even though the edge $(1,2)$ itself is absent.
+    Thus, from the rigidity perspective, this subgraph plays the role of the edge $(1,2)$.
+    Consequently, deleting the edge $(i,j)$ does not decrease the rigidity rank of $G$, and the
+    graph remains rigid.
+
+
+    \item If the witness for the addition has only one vertex from the clique, say $x$, then $x$ has degree at least $4$ into the $\kk$.
+    Let $x\sim \al,\be,\ga,\de \in [6]$, and let $(\al, \be)$ be a non-edge.
+    One surely exists, since there are three pairs in the $\kk$, and $x$ is connected to four vertices.\\
+    Now, consider the graph $\kk+(\al,\be)-(i,j)$, which is a $\kk^\pm$, and hence rigid.
+    Perform on it a $1$-extension, by adding $x$, connecting it to $\al,\be,\ga,\de$, and removing the edge $(\al,\be)$.\\
+    The resulting graph is exactly $G-(i,j)$, and since $1$-extensions preserve rigidity, $G-(i,j)$ is rigid.
+
+    \item The case where the witness has three vertices from the clique.
+    Then, there is a vertex not in the clique, which participates in the witness.
+    From symmetry, we may call this vertex $3$.
+    In the minimum construction, the graph on $1,2,3,x,y,z$ forms a $\kk^-$, the missing edge being $(1,2)$, with parts $\{1,y\}, \{2,x\}, \{3,z\}$.
+    This is actually the graph in \cref{fig:k222_kn_cut_refutation}.
+    Now, this graph does not percolate.
+    In order for the graph to percolate, one of the following must happen:
+    \begin{itemize}
+        \item An additional edge is present in the graph on $1,2,3,x,y,z$.
+        Thus, this graph is a $\kk^\pm$, and hence rigid.
+        Therefore, the subgraph enforces the distance between $1$ and $2$, as if the edge $(1,2)$ was present.
+        Hence, removing $(i,j)$ keeps the graph rigid, as the graph on $1-6$ behaves as a $\kk^\pm$ after the removal.
+        \item At least one additional edge is present in the cut between $x,y,z$ and the $\kk$.
+        There are three cases:
+        \begin{itemize}
+            \item The edge is $(y,\al)$, for $\al \in [6], \al \ne 2,3$.
+            Start from the graph $\kk+(1,2)-(i,j)$.
+            This is a $\kk^\pm$, and hence rigid.
+            Perform a $0$-extension by adding $y$ and connecting it to $2,3,\al$.\\
+            Perform a second $0$-extension by adding $x$ and connecting it to $1,3,y$
+            Finally, perform a $1$-extension by adding $z$, connecting it to $1,2,x,y$, and removing $(1,2)$.\\
+
+            This series of steps starts from a rigid graph, and each step preserves rigidity.
+            The final graph is exactly $G - (i,j)$, and so it is rigid.
+
+            \item The edge is $(x,\al)$, for $\al \in [6], \al \ne 1,3$.
+            Symmetric to the previous case.
+            \item The edge is $(z,\al)$, for $\al \in [6], \al \ne 1,2$.
+            Again, start from the graph $\kk+(1,2)-(i,j)$.
+            This is a $\kk^\pm$, and hence rigid.
+            Perform a $0$-extension by adding $z$ and connecting it to $1,2,\al$.\\
+            Perform a $1$-extension by adding $y$ and connecting it to $1,2,3,z$, and removing $(1,2)$.\\
+            Finally, perform a $1$-extension by adding $x$ and connecting it to $1,3,y,z$, and removing $(1,y)$.\\
+            This series of steps starts from a rigid graph, and each step preserves rigidity.
+            The final graph is exactly $G - (i,j)$, and so it is rigid.
+        \end{itemize}
+
+        \item There is an edge between $w$, a vertex of the clique, and a vertex $\al \in [6]$.
+        At least one of $x,y,z$ isn't incident with $\al$, say $x$ isn't.
+            Start from the graph $G + (x,\al)$.
+            As can be seen above, this graph is rigid.
+        (A little care must be taken here -- if $\al = 3$, then this is the case where the witness is non-induced, and otherwise, it is an edge to the $\kk$.)\\
+
+            Then, perform a $1$-extension by connecting $w$ to $x,y,z,\al$, and removing $(x,\al)$.\\
+            The edges $w\sim x,y,z$ exist since they are a part of a clique, and we obtain the original graph, which is therefore rigid.
+
+    \end{itemize}
+
+    \item The last case -- the witness has two vertices from the clique.
+    Thus the witness vertices are $1,2,x,y,\al,\be$ for some $\al,\be \in [6]$.
+    \begin{itemize}
+        \item If $(\al,\be)$ is an edge, the graph on $1,2,x,y,\al,\be$ is a $\kk^\pm$, on the pairs $\{1,x\}, \{2,y\}, \{\al,\be\}$, the added edge being $(\al,\be)$, and the missing edge being $(1,2)$.
+        Thus, since $\kk^\pm$ is rigid, the subgraph enforces the distance between $1$ and $2$, as if the edge $(1,2)$ was present.
+        Hence, removing $(i,j)$ keeps the graph rigid, as the graph on $1-6$ behaves as a $\kk^\pm$ after the removal.
+        \item If $(\al,\be)$ is not an edge, from symmetry we may assume $\al = 3, \be = 4$.
+        The cases split into $(i,j)$.
+        \begin{itemize}
+            \item If $i,j\in \{1,3,4\}$, start from a $\kk$, perform a $0$-extension by adding $y$ and connecting it to $2,3,4$.
+            Then, perform a $1$-extension by adding $x$, connecting it to $1,3,4,y$, and removing $(i,j)$.
+            This brings us to $G-(i,j)$, and since we started from a rigid graph, and each step preserved rigidity, the final graph is rigid.
+            \item If $i,j \in \{2,3,4\}$, symmetric to the previous case.
+            \item If $i,j \in \{1,2\}$, impossible, since the edge $(1,2)$ is not in the graph yet.
+        \end{itemize}
+        Otherwise, there is a non-trivial edge with $i \ge 5$, notice the graph does not percolate, as the clique shares only two vertices with the $\kk$.
+            {\color{blue} need to handle carefully. If the clique consists of only the two vertices, this graph percolates, and every removal of an edge from the $\kk$ keeps the graph rigid, as seen empirically.
+        Is seems to me that the other cases are irrelevant, and we need to jump to the case where an edge from the clique is added.}
+
+        WLOG we take $i=5$, and $j < 5$, as the edge $(5,6)$ cannot be removed since it is not in the graph.
+
+        We split into cases based on the options for the graph to percolate.
+        \begin{itemize}
+            \item If there is an additional edge in the graph on $1,2,3,4,x,y$, then the graph is a $\kk^\pm$, and hence rigid.
+            Thus, the subgraph enforces the distance between $1$ and $2$, as if the edge $(1,2)$ was present.
+            Hence, removing $(i,j)$ keeps the graph rigid, as the graph on $1-6$ behaves as a $\kk^\pm$ after the removal.
+            \item If the edge $(x,5)$ is present:
+            \begin{itemize}
+                \item If $j = 2$, start from a $\kk$, and perform a $1$-extension by adding $y$, connecting it to $2,3,4,5$, and removing $(2,5)$.
+                Then, perform a $1$-extension by adding $x$ and connecting it to $1,3,4,5,y$ and removing $(y,5)$.
+                Note that a redundant edge was added.
+                \item If $j \ne 2$, start from a $\kk$, perform a $1$-extension by adding $x$ and connecting it to $1,3,4,5$, while removing $(i,j) = (5,j)$.
+                Then, perform a $0$-extension by adding $y$, connecting it to $2,3,4,x$, where a redundant edge was added.
+            \end{itemize}
+            \item If the edge $(y,5)$ is present, symmetric to the previous case.
+            \item If the edge $(x,6)$ is present, say WLOG the witness for the edge $(1,2)$ is made from pairs $\{1,y\}, \{2,x\}, \{3,4\}$.
+            Then, start from the $\kk^\pm$ on the pairs $\{1,2\}, \{3,4\}, \{6,x\}$, the missing edge being $(2,x)$, the added edge being $(6,x)$, hence this is rigid.
+            Then, add $5$ and connect it to all of its neighbors in the graph, while removing $(5,j)$, which means performing a $0$-extension.
+            Then, add $y$ by a $0$-extension as well, with a pedant edge.
+            This gives exactly $G-(5,j)$, which is therefore rigid.
+            \item If the edge $(y,6)$ is present, symmetric to the previous case.
+            \item If there is $z$ in the clique, connected to at most one vertex from the $\kk$, the graph does not percolate, and so this is not interesting.{\color{blue} I think this is incorrect, the graph will percolate.}
+            \item If there is $z$ in the clique, connected to $a,b \in [6]$:
+            \begin{itemize}
+                \item If $a=5$ or $b=5$, say WLOG $a=5$.
+                Then, start from the $\kk$ on $[6]$.
+                Add $z$ to $5,b,j$, and the needed amount of vertices from $\{1,2,3,4\}$, such that overall $z$ is of degree $4$.
+                Along with this move, remove $(5,j)$, such that this is a $1$-extension.
+                Then:
+                \begin{enumerate}
+                    \item If $j = 2$, add $y$ to $2,3,4,z$ while removing $(z,j)$ -- a $1$-extension.
+                    If $j = b$, remove an unnecessary edge incident to $z$.
+                    Then, add $x$ via a $1$-extension to $1,3,4,z,y$, removing the unnecessary edge $z$ has.
+                    \item If $j \ne 2$, this is similar to the previous case, where the addition of $x$ will remove $(z,j)$, and then $y$ is added.
+                \end{enumerate}
+                Overall we've started from a rigid graph, and performed $1$-extensions and $0$-extensions, hence the final graph is rigid.
+                \item If $a,b \ne 5$, start from the $\kk^\pm$ on the pairs $\{1,y\}, \{2,x\}, \{3,4\}$ , the missing edge being $(1,2)$, the added edge being $(3,4)$, hence this is rigid.
+                Then, add $z$ with a $1$-extension, connecting it to $3,4,x,y$, removing $(3,4)$.
+                Then, add $6$ with $1,2,3,4$ via a $0$-extension, with a pedant edge.
+                Finally, add $5$ with a $0$-extension, connecting it to its neighbors in the graph, and removing $(5,j)$.
+                We've arrived at $G-(5,j)$, which is therefore rigid.
+            \end{itemize}
+            \item If there are $z,w$ in the clique, $z$ connected to $a$ and $w$ connected to $b$:
+            \begin{itemize}
+                \item If $a=5$ or $b=5$, say WLOG $a=5$.
+                Start with a $\kk$ on $[6]$.
+                \begin{enumerate}
+                    \item If $j \ne 2$: add $x$ with a $1$-extension, connecting to $1,3,4,5$, and removing $(5,j)$, as we know $j \in \{1,3,4\}$.
+                    Then, add $y$ with a $0$-extension to $2,3,4,x$.
+                    Afterward, add $w$ via a $0$-extension to $x,y,b$.
+                    Finally, perform a $1$-extension by adding $z$, connecting it to $x,y,w,5$, while removing $(x,5)$.
+                    We are left with $G-(5,j)$, which is therefore rigid.
+                    \item If $j = 2$: Add $y$ first, similarly to the previous case.
+                \end{enumerate}
+                \item If $a,b \ne 5$:
+                Start from the $\kk^\pm$ on $[6]$ which is obtained by removing $(5,j)$ and adding $(1,2)$, hence this is rigid.
+                Then, add $x$ with a $1$-extension, connecting it to $1,2,3,4$, while removing $(1,2)$.
+                Then, add $y$ with a $1$-extension, connecting it to $2,3,4,x$, while removing $(2,x)$.
+                Afterward, add $z$ with a $0$-extension to $x,y,a$, and $w$ with a $0$-extension to $x,y,z,b$.
+                Therefore, we've arrived at $G-(5,j)$, which is rigid.
+            \end{itemize}
+        \end{itemize}
+    \end{itemize}
+\end{itemize}
+
+This concludes the proof.
+\end{proof}
+

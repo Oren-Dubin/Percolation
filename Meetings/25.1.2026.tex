@@ -1,0 +1,42 @@
+% !TEX root = ../main.tex
+\section{Meeting -- 25/1/2026}
+In this meeting a few topics were discussed.
+First, we've noticed the graph $\kk^\pm$ is rigid, and so $wsat(n, \kk^+) \ge 3n-6$.
+Looking at the construction for the upper bound, it works precisely for this graph as well, meaning that $wsat(n, \kk^+) = 3n-6$.
+
+Now a few questions were raised.
+First, maybe $\kk$ percolation implies $\kk^+$ percolation?
+Second, can I find a construction for which $G$ percolates but $G-v$ does not?
+Maybe this will happen through an enhancement of the graph in \cref{fig:graph-refuting-percolation-without-v}.
+
+In order to answer the first question, I will first run a simulation, as follows.
+Use an auxiliary graph $H$, $V(H) = \binom{V(G)}{2}$.
+An edge $((a,b), (x,y)) \in E(H)$ appears with weight $w$ if
+\begin{equation}
+    \left|\{a,b,x,y\}\right| = 4 \wedge \left|\{\{a,x\},\{a,y\}, \{b,x\}\}, \{b,y\} \cap E(G)\right| = w
+\end{equation}
+A triangle of weights $4,4,3$ here corresponds to a $\kk$ percolation step in $G$.
+
+In order to extend this to $\kk^+$ percolation, we define {\em marked} nodes as well.
+A node $(a,b)$ is marked if $\{a,b\} \in E(G)$.
+Now, a $\kk^+$ percolation step corresponds to one of two options.
+\begin{itemize}
+    \item An addition of an edge between sets.
+    This is to say, a triangle of weights $4,4,3$ as before, with one of the nodes marked.
+    \item An addition of an edge inside a set.
+    This is to say, a triangle of weights $4,4,4$.
+\end{itemize}
+
+Each such option completes all the edges between the $6$ vertices in $V(G)$.
+
+Sadly, it turns out there are graphs that percolate in $\kk$ but not in $\kk^+$.
+One such graph is the following:
+\begin{figure}[H]
+    \centering
+    \includegraphics[width = .75\linewidth]{Figs/kk-percolating,-not-kk+}
+    \caption{A graph that is $\kk$ percolating but not $\kk^+$ percolating.}
+    \label{fig:kk-percolating-not-kk+}
+\end{figure}
+
+
+

@@ -1,0 +1,37 @@
+\section{Alone -- 15/4/2026}
+
+We claim that under the conditions of \cref{theorem: boundary}, if $\partial G$ is non-percolating, it must be one of the counterexamples in \cref{fig:counterexamples-to-theorem-boundary}.\\
+
+Let us restate some tools we use.
+\begin{itemize}
+    \item Large degree vertex.
+    There is a vertex $v$ in $\partial H$ with degree at least $3$ into $\partial K$.
+    \item Non-concentration condition.
+    For any vertex $k$ in $\partial K$, there is a vertex in $\partial H$ that does not touch $k$.
+    \item Degree condition.
+    For any vertex $h \in \partial H \setminus \{v\}$, it has degree exactly $1$ into $\partial K$.
+\end{itemize}
+
+We add another condition, which is -- there is a vertex of degree at least $2$ in $\partial K$.
+Assume for contradiction there is no such vertex, then all vertices in $\partial K$ have degree $1$.
+Take the first added edge that is not incident to $v$, and let it be $(x, y)$ with $x \in \partial K, y \in \partial H$.
+They share at least two common neighbors.
+Denote $a \ne v$ to be one of the neighbors, and let the pairs in the $\kk^-$ be $\{a,r\}, \{x,2\}, \{y,1\}$, where any of $r,1,2$ may equal $v$.
+\begin{itemize}
+    \item If $r = v$.
+    \begin{itemize}
+    \item If $a \in K$, then, as $y$ is allowed at most $1$ neighbor in $K$, $2 \in H$.
+    $a$ is allowed at most one neighbor in $H$, so $1 \in K$, and so $2$ has two neighbors in $K$, contradicting the assumption degree condition.
+    \item If $a \in H$, then $1 \in K$ as $y$ is allowed at most one neighbor in $K$.
+    From that, $2 \in K$, as $1$ is allowed at most one neighbor from $H$, and so $a$ has two neighbors in $K$, contradicting the assumption degree condition.
+\end{itemize}
+    \item If $v = 1$.
+    \begin{itemize}
+        \item If $a \in K$, then $2 \in H$ as $y$ is allowed at most one neighbor in $K$, and so $a$ has two neighbors in $H$, contradicting the assumption degree condition.
+        \item If $a \in H$, then $r \in K$, as $x$ is allowed at most one neighbor in $H$, and so $2 \in H$, making $r$ have two neighbors in $H$, contradicting the assumption degree condition.
+    \end{itemize}
+
+    \item If $v = 2$ -- the argument is symmetric to the case $v = 1$.
+\end{itemize}
+
+This shows that there is a vertex of degree at least $2$ in $\partial K$.

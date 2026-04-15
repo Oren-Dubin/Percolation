@@ -1,0 +1,59 @@
+% !TEX root = ../main.tex
+\section{Meeting -- 18/2/2026}
+In the meeting a few things were discussed:
+\begin{enumerate}
+    \item Two cliques connected via an alternating $C_6$, on $3$ vertices from each side, [complete]
+    \item When considering a $\kk$ and the rest of the graph, can we assume the rest is fully percolated?
+    Pretty sure, need to prove.
+\end{enumerate}
+
+First, let us prove the second statement.
+The exact statement assumes the \textbf{unproven} assumption -- take a $\kk$ and a fully percolated graph connected somehow, such that the entire graph is percolating, then deleting an edge from the $\kk$ does not add any degree of freedom to the graph.\\
+
+We recall the setup.
+Take some percolating graph $G$, and look at its percolation process:
+\begin{equation}
+    G = G_0 \subset G_1 \subset \ldots \subset G_t = K_n
+\end{equation}
+Where each step adds an edge via some $\kk$ step.
+Now we switch sides and go backwards in time.
+Each time encountering a noninduced step -- all is good, the graph remains rigid.
+Upon encountering an induced step, if the removal of the edge does not add any degree of freedom, then we are also good.
+The only problem is if the removal of the edge adds a degree of freedom, then we must apply the unproven assumption.\\
+Fix the witness graph to be $H \cong \kk$, and fully percolate the rest of the graph.\\
+
+After finishing, this was a possible outcome of the percolation process, and we've reached the state of the assumption.\\
+
+One might try to argue by implementing this step once further, and the outcome would simply be:
+\begin{enumerate}
+    \item Go back in time, until hitting the first induced step where the degree of freedom is added.
+    \item Freeze the witness, percolate the rest of the graph, and apply the assumption.
+    \item Proceed going back in time, once hitting the next induced step, if the degree of freedom is added, freeze the witness, percolate the rest of the graph, and apply the assumption.
+\end{enumerate}
+This is congruent to the original percolation, where the second from last percolation step is postponed  as much as possible, and then the last percolation step is postponed as much as possible.\\
+
+This means to always prefer noninduced steps, and apply induced steps only when necessary.\\
+
+Regarding the first statement, we have two cliques connected via an alternating $C_6$.\\
+This construction is rigid, however not percolating.\\
+
+An easy observation we made -- there are graphs of the form $\kk$ and another graph which are rigid, and the other graph is not rigid, such as $\kk$, with two added vertices connected to $3$ vertices of the $\kk$ each, and not connected to each other.\\
+The graph on the other two vertices is empty, and so not rigid, however the entire graph is rigid.\\
+
+We establish a notation, $H \| G$ means taking the graph on $H$ and $G$, and connecting them somehow, such that the only uncertainty in the notation is the cut between.\\
+
+Now we have the graph $ G = \kk \| H$ for some $H$, such that $G$ is percolating.\\
+We wish to go over all possibilities for the cut, and determine for which of them does a removal of an edge from the $\kk$ add a degree of freedom.\\
+\begin{enumerate}
+    \item If there is a vertex $v \in V(H)$ with degree at least $4$ to the $\kk$, then the removal of an edge from the $\kk$ does not add a degree of freedom, which can be seen as follows.
+    Let the removed edge be $(i,j)$, and let $(\al,\be) \subseteq \Ga(v)$ be a non-edge.
+    There is such a non-edge, as there are three pairs of non-edges in the $\kk$, and so if $v$ has degree at least $4$, then it is connected to at least one of these pairs.
+    Now, take the $\kk$ with $(\al,\be)$ added, and $(i,j)$ removed.\\
+    Perform a $1$-extension by adding $v$ to its neighbors, and deleting $(\al,\be)$.
+    We are left with the original graph, which is therefore rigid.
+
+    \item 
+\end{enumerate}
+
+
+
