@@ -1,0 +1,26 @@
+\section{Alone -- 27/4/2026}
+We are now exploring the case where $\al = 3V-1$.\\
+We consider this process as connecting $3V$ edges to an independent set, and then transferring one of the edges to an inner edge.\\
+This allows us to keep the $AAB$ notation.\\
+
+We now state some observation on the structure of the graph, assuming by contrary that it percolates.\\
+
+Let the cut edge removed be $f$, and the added edge be $e$.
+They must be incident to the same vertex, as otherwise, it will be of degree $2$.
+
+If $e$ is between two vertices in adjacent groups, which are given in \cref{fig:groups relations}, then we can complete the graph as in the case $\al = 3V$, and the graph does not percolate.
+
+Therefore, $e$ is either incident to $ABC$, or inside a group -- WLOG $AAB$, or WLOG, between $AAB$ and $ABB$.
+
+It seems as if $AAB$ and $ABB$ are equivalent.
+
+If a vertex was $ABB$, and the edge to $A$ was removed, it will now behave as $BBCC$.
+
+If a vertex was $ABB$, and the edge to $B$ was removed, it will not be connected to any new edges.
+
+If a vertex was $ABC$, and the edge to $C$ was removed, it will either behave as $AABB$ connected to a non-edge in \cref{fig:groups relations}, or as $AABB$ connected to an edge -- which does not affect us, as this is the same as the previous case.\\
+
+We notice -- the only case where this differs from the case $\al = 3V$, is in the case $ABB$, the edge to $B$ being removed, and an edge to $AABB$ being added.\\
+
+
+

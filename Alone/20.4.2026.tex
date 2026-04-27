@@ -1,0 +1,22 @@
+\section{Alone -- 20/4/2026}
+We return to \cref{theorem: clique edge removal}, and try to not use the fact that the other side is a clique, but rather that use only the percolation of the entire graph.\\
+First, we note that the proof is easy when the edge $(i,j)$ is the last induced step.\\
+In this case, the addition of the edge $(1,2)$ must be done in a $\kk^+$ step, which, as we've seen, preseves rigidity even after the deletion of any edge from the $\kk$.\\
+
+Now, we separate into cases, depending on the number of vertices from the graph in the witness for the addition of the edge $(1,2)$.
+\begin{itemize}
+    \item If the witness contains $1$ vertex from the graph, this case did not rely on any clique property, and so the same argument works.
+    \item If the witness contains $2$ vertices from the graph, say $x,y$, we separate into cases.
+    If $(x,y)$ is an edge, the argument is the same as before.
+    If it is not an edge, the witness is $\{1, \be\}, \{2, \al\}, \{x,y\}$.
+    As $(1,2)$ is a non-edge in the $\kk$, $(\al, 2)$ is connected, and the witness is hence a $\kk^\pm$, preserving rigidity after the deletion of any edge from the $\kk$.
+
+    \item If the witness contains $4$ vertices from the graph, say $x,y,z,w$, if they form a clique, then the argument is the same as before.
+    If they do not, we can view this as the $3$ neighbor case.
+\end{itemize}
+
+The $3$ neighbor case is the most difficult one.
+First, note that if the three vertices from the graph in the witness are $x,y,z$, and they do not form a clique, we get a $\kk^\pm$ witness, which preserves rigidity after the deletion of any edge from the $\kk$.
+Thus, we may assume that $x,y,z$ form a clique.
+All the cases from here are similar, except for the case where there is another vertex $w$ involved.
+

@@ -1,0 +1,56 @@
+\section{Alone -- 26/4/2026}
+We are in the case $\al = 3V$, where there is a $\kk$, and $V$ more vertices of degree $3$ into the $\kk$, labeled according to the vertices they meet.
+We set $A = \{0,1\}, B = \{2,3\}, C = \{4,5\}$,
+and so, for example a vertex labeled $AAB$ is connected to $01$, and one of $2,3$.
+
+From writing some code, we claim the final graph in the percolation process is the following.
+There is a $K_{2,2,2}$ on vertices $1\text{--}6$.
+
+Every additional vertex in the graph is connected to this $K_{2,2,2}$ with degree $4$.
+If a vertex initially has a connection pattern of type $AAB$, then after the process its connections become of type $AABB$.
+
+Each group (for example, $AAB$) is an independent set.
+
+A vertex from a given group is connected to all vertices in other groups, except for its own group and the corresponding “opposite” group according to the structure described below.
+
+Therefore, if we contract each group into a single vertex, the resulting graph is isomorphic to $K_{2,2,2}$ on the groups.
+
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.5\textwidth]{Figs/groups relations}
+    \caption{The relation between the groups. Edges represent the fact that vertices from one group are connected to all vertices in the other group.}
+    \label{fig:groups relations}
+\end{figure}
+
+We prove the graph does not percolate.
+Start from the graph with the $K_{2,2,2}$ and the vertices of degree $3$, partitioned into sets $AAB, ABB, AAC, ACC, BBC, BCC, ABC$.
+
+We add edges to the graph, which surely does not make the chances of percolation smaller, and on the changed graph, prove it does not percolate.\\
+
+For every vertex labeled $XXY$, we add an edge to $Y$, making it essentially $XXYY$.
+For example, $AAB$ will be connected to $0,1,2,3$.\\
+Moreover, all edges in \cref{fig:groups relations} are added, such that for example each vertex in $AAB$ is connected to all vertices in $AAC, ACC, BBC, BCC$, but not connected to $AAB, ABB$, and so on for all groups.\\
+In the process, $ABC$ were not added any edges.\\
+
+We now introduce anti percolation, in the sense that $G$ percolates iff $\overline{G}$ anti percolates.
+
+In anti percolation, we start with a graph, and remove edges by a certain rule, and a graph is said to anti percolate if we can remove all edges by this process.
+The rule is that if there is a $3K_2\cup e$, where $e$ is between one of the edges, then $e$ is removed.
+A removing step is allowed if only a subgraph of the form $3K_2\cup e$ exists, and the process continues until no more edges can be removed.\\
+
+We will show that the graph we have constructed does not anti percolate, and therefore the original graph does not percolate.
+Take a look at the complement of the graph.\\
+As in the graph, $AAB$ and $ABB$ are independent, in the complement it is a clique, together with $4,5$.
+This clique will be called $AAB/ABB/45$.
+Analogously, there will be two more clique, $AAC/ACC/23, BBC/BCC/01$.
+
+In the graph, those are connected, and so in the complement, there are no edges between them, and they form a disjoint union of three cliques.
+
+Now for the $ABC$ vertices, they all form a clique, and they are connected to all other vertices in the complement, except for one vertex from each clique.\\
+
+We try to find a $3K_2\cup e \cong P_4 \cup K_2$.
+If we do not use $ABC$, there is no crossing edge between cliques, and so we cannot find a $P_4$ or less, meaning we cannot remove any edge.
+
+If we do use $ABC$, notice all edges have at least one endpoint which is a neighbor of $ABC$, as any vertex in $ABC$ is not incident only to $ABC$ and three other vertices, each from a different clique.\\
+
+Therefore, no $P_4 \cup K_2$ can be found, and so the graph does not percolate.

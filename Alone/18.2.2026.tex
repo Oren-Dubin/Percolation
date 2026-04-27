@@ -10,7 +10,7 @@ We are left with $G-(5,j)$, and hence it is rigid.
 We note that the theorem required percolation only in the case with $3$ witnesses from the clique.
 
 Attached below is the concatenation of the two correct proofs.
-\begin{theorem}
+\begin{theorem}\label{theorem: clique edge removal}
     Let $H$ be a $\kk$ and a clique connected somehow, and let $H$ be percolating, and the next edge to be added is inside the $\kk$.
     Then, the removal of any edge from the $\kk$ will keep the rigidity rank the same.
 \end{theorem}
@@ -57,6 +57,7 @@ We denote the graph on the $\kk$ with its witness vertices as $G$.
         Thus, this graph is a $\kk^\pm$, and hence rigid.
         Therefore, the subgraph enforces the distance between $1$ and $2$, as if the edge $(1,2)$ was present.
         Hence, removing $(i,j)$ keeps the graph rigid, as the graph on $1-6$ behaves as a $\kk^\pm$ after the removal.
+                    {\color{blue} this may be incorrect.}
         \item At least one additional edge is present in the cut between $x,y,z$ and the $\kk$.
         There are three cases:
         \begin{itemize}
@@ -96,7 +97,7 @@ We denote the graph on the $\kk$ with its witness vertices as $G$.
     \item The last case -- the witness has two vertices from the clique.
     Thus the witness vertices are $1,2,x,y,\al,\be$ for some $\al,\be \in [6]$.
     \begin{itemize}
-        \item If $(\al,\be)$ is an edge, the graph on $1,2,x,y,\al,\be$ is a $\kk^\pm$, on the pairs $\{1,x\}, \{2,y\}, \{\al,\be\}$, the added edge being $(\al,\be)$, and the missing edge being $(1,2)$.
+        \item If $(\al,\be)$ is an edge, the graph on $1,2,x,y,\al,\be$ is a $\kk^\pm$, on the pairs $\{1,x\}, \{2,y\}, \{\al,\be\}$, the added edge being $(\al,\be)$, and the missing edge being $(1,2)$. {\color{blue} The $\kk^\pm$ might be different, but it is still a $\kk^\pm$.}
         Thus, since $\kk^\pm$ is rigid, the subgraph enforces the distance between $1$ and $2$, as if the edge $(1,2)$ was present.
         Hence, removing $(i,j)$ keeps the graph rigid, as the graph on $1-6$ behaves as a $\kk^\pm$ after the removal.
         \item If $(\al,\be)$ is not an edge, from symmetry we may assume $\al = 3, \be = 4$.

@@ -1,0 +1,29 @@
+\section{Meeting -- 24/3/2026}
+We change directions a bit, and take interest in the following construction.
+
+$\kk^-$, connected to a graph on $V$ vertices and $3V-\al$ edges, with $\al (+1)$ edges in the cut.\\
+
+First, we want to show that if there are $\al +1$ edges in cut, there is always an example where this percolates.\\
+If there are $\al$ we want to show this will not percolate (breaks the $3n-6$ conjecture).
+
+We begin with $\al = 3V$, that is, a $\kk^-$ connected to a $\overline{K_V}$ with $3V$ edges in the cut.
+Notice, if there is a vertex in the $\overline{K_V}$ of degree $4$, that means there is one of degree $2$, and so the graph does not percolate.
+
+Therefore, all vertices in the $\overline{K_V}$ have degree $3$.
+
+We now classify the vertices by their neighborhood in the $\kk^-$.
+Let the $\kk^-$ be partitioned into three sets, marked $1,2,3$.\\
+Then, each vertex in the $\overline{K_V}$ is encoded by the number of neighbors in each set -- for example $1,2,0$.\\
+
+If a vertex is encoded as $1,1,1$, it cannot connect to any new edge.
+As the vertices are all degree $3$, all encodings are a permutation of $1,2,0$.\\
+
+Notice, two vertices with different encodings, but with the same place for the $2$, will join each other, and every other pair will not.\\
+
+We will write a script of this, and try to see if the only added edges are those of first degree additions.
+
+
+
+
+
+
